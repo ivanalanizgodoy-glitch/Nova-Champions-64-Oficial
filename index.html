@@ -2,1118 +2,981 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA CHAMPIONS 64</title>
-<meta name="theme-color" content="#000000">
-<meta name="description" content="NOVA CHAMPIONS 64 - Torneo individual de Super Mario 64.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>NOVA CHAMPIONS 64 — Torneo de esports 1v1</title>
+
+<meta name="description" content="NOVA CHAMPIONS 64: torneo individual de esports a eliminación directa. Arranca el 7 de enero de 2027 con 16 jugadores en 8 grupos. Consulta grupos, calendario, clasificación y bracket.">
+<meta name="theme-color" content="#7C3AED">
+
+<meta property="og:title" content="NOVA CHAMPIONS 64 — Torneo de esports 1v1">
+<meta property="og:description" content="NOVA CHAMPIONS 64: torneo individual de esports a eliminación directa. Arranca el 7 de enero de 2027 con 16 jugadores en 8 grupos. Consulta grupos, calendario, clasificación y bracket.">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- CSS original de SiteNova -->
+<link rel="stylesheet" href="https://assets.sitenovaugc.com/websites/79bf9d1d-4962-43ba-84ec-43d815bdef61/plan_zaw4yqx_8Dum/gen_Wlk5MIxCEtYV/dist/_astro/Layout.EZsfrQWl.css">
+
+<script defer src="https://ub.sitenova.com/ub/sitenova/analytics/script.js" data-sitenova-analytics></script>
 
 <style>
-:root {
-  --bg:#000000;
-  --card:#090909;
-  --purple:#7c3aed;
-  --purple2:#a78bfa;
-  --text:#f5f3ff;
-  --muted:#aaa4bd;
-  --line:#5424a5;
-  --gold:#ffd34e;
-  --silver:#c9d1dc;
-}
-
-*{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  margin:0;
-  background:#000;
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  overflow-x:hidden;
-}
-
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-/* FONDO MORADO CON CIRCUITOS */
-
-.background-effects{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 0%,#241044 0%,transparent 45%),
-    #000;
-}
-
-.circuit{
-  position:absolute;
-  width:100%;
-  height:100%;
-  opacity:.34;
-}
-
-.circuit path,
-.circuit polyline{
-  fill:none;
-  stroke:#7c3aed;
-  stroke-width:2;
-  stroke-dasharray:12 12;
-  animation:circuitMove 12s linear infinite;
-}
-
-@keyframes circuitMove{
-  to{stroke-dashoffset:-240}
-}
-
-.circuit-glow{
-  position:absolute;
-  width:350px;
-  height:350px;
-  border-radius:50%;
-  background:#7c3aed;
-  filter:blur(150px);
-  opacity:.13;
-  animation:glowMove 9s ease-in-out infinite alternate;
-}
-
-.circuit-glow.one{
-  top:10%;
-  left:-150px;
-}
-
-.circuit-glow.two{
-  right:-150px;
-  bottom:10%;
-  animation-delay:2s;
-}
-
-@keyframes glowMove{
-  from{transform:translateY(-30px)}
-  to{transform:translateY(50px)}
-}
-
-/* SANTA PASANDO POR EL FONDO */
-
-.santa-flyby{
-  position:fixed;
-  top:105px;
-  left:-450px;
-  z-index:2;
-  pointer-events:none;
-  white-space:nowrap;
-  font-size:32px;
-  opacity:.9;
-  animation:santaFlight 24s linear infinite;
-}
-
-.santa-flyby span{
-  display:inline-block;
-  filter:drop-shadow(0 0 8px #a78bfa);
-}
-
-@keyframes santaFlight{
-  0%{
-    transform:translateX(0) translateY(0);
-  }
-  25%{
-    transform:translateX(35vw) translateY(-12px);
-  }
-  50%{
-    transform:translateX(75vw) translateY(8px);
-  }
-  100%{
-    transform:translateX(calc(100vw + 500px)) translateY(-5px);
-  }
-}
-
-/* HEADER */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#000000ed;
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--purple);
-}
-
-.lights{
+/* Componentes que antes dependían de SiteNova */
+.countdown-number {
   display:flex;
+  align-items:center;
   justify-content:center;
-  gap:18px;
-  padding:9px;
-  border-bottom:1px solid var(--line);
+  font-family:inherit;
+  font-size:clamp(1.5rem,4vw,2.3rem);
+  font-weight:900;
+  color:white;
+  background:#09090b;
+  border:1px solid #393344;
+  border-radius:5px;
+  min-width:58px;
+  height:64px;
+  box-shadow:0 0 15px rgba(124,58,237,.15);
+  transition:transform .2s, color .2s;
 }
-
-.light{
+.countdown-number.changed {
+  color:#a78bfa;
+  transform:translateY(-3px);
+}
+.countdown-label {
+  display:block;
+  text-align:center;
+  color:#a1a1aa;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:7px;
+  text-transform:uppercase;
+}
+.countdown-unit {display:flex;flex-direction:column;align-items:center;gap:3px}
+.featured-match {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  width:100%;
+}
+.featured-player {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  flex:1;
+  text-align:center;
+}
+.featured-avatar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  border:2px solid #7c3aed;
+  background:radial-gradient(circle,#35205c,#111);
+  box-shadow:0 0 25px rgba(124,58,237,.25);
+  font-size:38px;
+  font-weight:900;
+  color:white;
+}
+.featured-name {
+  font-family:inherit;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#a78bfa;
+}
+.featured-vs {
+  font-size:24px;
+  font-weight:900;
+  color:#a1a1aa;
+}
+.favorite-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  min-width:110px;
+  padding:12px;
+  border:1px solid rgba(124,58,237,.35);
+  background:rgba(20,15,30,.8);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.favorite-card:hover {
+  transform:translateY(-5px);
+  border-color:#a78bfa;
+  box-shadow:0 0 20px rgba(124,58,237,.2);
+}
+.favorite-avatar {
+  width:75px;
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  border:2px solid #7c3aed;
+  background:#171020;
+  color:#c4b5fd;
+  font-size:25px;
+  font-weight:900;
+}
+.text-ponsa {color:#facc15!important}
+.text-javierkpex4-glow {
+  color:#d1d5db!important;
+  text-shadow:0 0 9px rgba(209,213,219,.5);
+}
+.component-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:11px 20px;
+  background:#7c3aed;
+  color:white;
+  border:1px solid #8b5cf6;
+  border-radius:5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.component-button:hover {
+  background:#6d28d9;
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(124,58,237,.35);
+}
+.component-button:active {transform:scale(.97)}
+.faq-item {
+  border:1px solid #393344;
+  background:rgba(25,20,35,.8);
+  margin-bottom:10px;
+}
+.faq-question {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:17px;
+  color:#f4f4f5;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+  background:transparent;
+  border:0;
+}
+.faq-answer {
+  display:none;
+  padding:0 17px 17px;
+  color:#a1a1aa;
+  font-size:14px;
+  line-height:1.7;
+}
+.faq-item.open .faq-answer {display:block}
+.faq-item.open .faq-arrow {transform:rotate(180deg)}
+.faq-arrow {transition:transform .2s;color:#a78bfa}
+.news-card {
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:17px 0;
+  border-bottom:1px solid #393344;
+}
+.news-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:75px;
+  height:75px;
+  flex-shrink:0;
+  background:#171020;
+  border:1px solid #7c3aed;
+  color:#a78bfa;
+  font-size:27px;
+}
+.santa-drift {
+  animation:santaFly 22s linear infinite;
+}
+@keyframes santaFly {
+  0% {transform:translateX(-250px)}
+  100% {transform:translateX(calc(100vw + 250px))}
+}
+.snow-particle {
+  position:absolute;
+  top:-10px;
+  border-radius:50%;
+  background:white;
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall {
+  to {transform:translateY(700px) translateX(35px)}
+}
+.holiday-lights {
+  display:flex;
+  align-items:center;
+}
+.holiday-light {
   width:8px;
   height:8px;
   border-radius:50%;
-  animation:blink 1s infinite alternate;
-}
-
-.light:nth-child(3n+1){background:#e33}
-.light:nth-child(3n+2){background:#e7c34c;animation-delay:.3s}
-.light:nth-child(3n){background:#35b66b;animation-delay:.6s}
-
-@keyframes blink{
-  to{
-    opacity:.25;
-    box-shadow:0 0 12px currentColor;
-  }
-}
-
-.nav{
-  max-width:1200px;
-  margin:auto;
-  padding:15px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.logo{
-  font-size:20px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:white;
-}
-
-.logo span{
-  color:var(--purple2);
-}
-
-nav{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
-nav a{
-  font-size:13px;
-  color:var(--muted);
-  transition:.25s;
-}
-
-nav a:hover{
-  color:var(--purple2);
-  text-shadow:0 0 12px var(--purple);
-}
-
-/* HERO */
-
-.hero{
-  max-width:1200px;
-  margin:auto;
-  padding:85px 20px 65px;
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:35px;
-  align-items:center;
-}
-
-.tag{
-  display:inline-block;
-  padding:8px 13px;
-  border:1px solid var(--purple);
-  color:var(--purple2);
-  background:#7c3aed20;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-
-h1{
-  font-size:clamp(38px,6vw,70px);
-  margin:22px 0 12px;
-  line-height:1;
-}
-
-h1 span{
-  color:var(--purple2);
-}
-
-.subtitle{
-  color:var(--purple2);
-  font-weight:bold;
-}
-
-p{
-  line-height:1.65;
-}
-
-.muted{
-  color:var(--muted);
-}
-
-/* BOTONES ANIMADOS */
-
-.buttons{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
-}
-
-.btn{
-  display:inline-block;
-  padding:13px 19px;
-  border-radius:5px;
-  background:var(--purple);
-  color:white;
-  font-weight:bold;
-  border:1px solid var(--purple);
-  transition:transform .2s,box-shadow .2s,background .2s;
-  position:relative;
-  overflow:hidden;
-}
-
-.btn:hover{
-  transform:translateY(-4px);
-  box-shadow:0 0 22px #7c3aed99;
-  background:#9255f5;
-}
-
-.btn:active{
-  transform:scale(.94);
-}
-
-.btn.secondary{
-  background:transparent;
-  border-color:var(--line);
-}
-
-.btn.secondary:hover{
-  background:#7c3aed25;
-  border-color:var(--purple2);
-}
-
-/* CONTADOR */
-
-.countdown{
-  background:#090909;
-  border:1px solid var(--purple);
-  border-radius:12px;
-  padding:28px;
-  text-align:center;
-  box-shadow:0 0 35px #7c3aed25;
-  animation:countdownEntrance 1s ease both;
-}
-
-@keyframes countdownEntrance{
-  from{
-    opacity:0;
-    transform:translateY(25px);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-.countdown h2{
-  font-size:13px;
-  letter-spacing:3px;
-  color:var(--purple2);
-}
-
-.timer{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-
-.time{
-  background:#000;
-  border:1px solid var(--line);
-  padding:15px 4px;
-  border-radius:5px;
-  transition:.25s;
-}
-
-.time:hover{
-  border-color:var(--purple2);
-  box-shadow:0 0 15px #7c3aed55;
-  transform:translateY(-4px);
-}
-
-.time strong{
-  font-size:27px;
-  display:block;
-  color:white;
-  transition:transform .2s,color .2s;
-}
-
-.time strong.changed{
-  color:var(--purple2);
-  transform:scale(1.13);
-}
-
-.time small{
-  color:var(--muted);
-  font-size:10px;
-}
-
-/* ESTADÍSTICAS */
-
-.stats{
-  max-width:1200px;
-  margin:0 auto 65px;
-  padding:0 20px;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-}
-
-.stat{
-  background:var(--card);
-  border:1px solid var(--line);
-  padding:20px;
-  text-align:center;
-  border-radius:7px;
-  transition:.25s;
-}
-
-.stat:hover{
-  transform:translateY(-5px);
-  border-color:var(--purple2);
-  box-shadow:0 0 18px #7c3aed35;
-}
-
-.stat strong{
-  display:block;
-  color:var(--purple2);
-  margin-bottom:7px;
-}
-
-/* SECCIONES */
-
-section{
-  max-width:1200px;
-  margin:auto;
-  padding:30px 20px 65px;
-}
-
-.section-title{
-  font-size:25px;
-  margin:0 0 10px;
-  border-left:4px solid var(--purple);
-  padding-left:13px;
-}
-
-.section-desc{
-  color:var(--muted);
-  margin-bottom:25px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:19px;
-  transition:.25s;
-}
-
-.card:hover{
-  border-color:var(--purple2);
-  box-shadow:0 0 18px #7c3aed30;
-}
-
-.card h3{
-  margin:0 0 15px;
-  color:var(--purple2);
-}
-
-.player{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:11px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.player:last-child{
-  border:0;
-}
-
-.player span:last-child{
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* JUGADORES DESTACADOS */
-
-.featured-players{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-
-.featured-player{
-  background:#090909;
-  border:1px solid var(--purple);
-  border-radius:10px;
-  padding:25px;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.featured-player:hover{
-  transform:translateY(-5px);
-  box-shadow:0 0 25px #7c3aed55;
-}
-
-.featured-player .player-name{
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:1px;
-  margin:12px 0;
-  color:var(--purple2);
-}
-
-.featured-player.champion{
-  border-color:var(--gold);
-}
-
-.featured-player.champion .player-name{
-  color:var(--gold);
-  text-shadow:0 0 15px #ffd34e55;
-}
-
-.featured-player.runner-up{
-  border-color:var(--silver);
-}
-
-.featured-player.runner-up .player-name{
-  color:var(--silver);
-  text-shadow:0 0 15px #c9d1dc55;
-}
-
-.player-award{
-  display:inline-block;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
-  background:#ffffff12;
-}
-
-.champion .player-award{
-  color:var(--gold);
-  border:1px solid var(--gold);
-}
-
-.runner-up .player-award{
-  color:var(--silver);
-  border:1px solid var(--silver);
-}
-
-/* ENFRENTAMIENTO */
-
-.featured{
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  align-items:center;
-  gap:20px;
-  text-align:center;
-  background:#090909;
-  border:1px solid var(--purple);
-  padding:30px;
-  border-radius:10px;
-}
-
-.featured strong{
-  font-size:20px;
-  color:var(--purple2);
-}
-
-.vs{
-  font-weight:900;
-  color:var(--gold);
-  font-size:25px;
-}
-
-/* TABLAS */
-
-.table-wrap{
-  overflow-x:auto;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  background:var(--card);
-}
-
-th,td{
-  padding:15px;
-  text-align:left;
-  border-bottom:1px solid var(--line);
-}
-
-th{
-  color:var(--purple2);
-  font-size:12px;
-}
-
-td{
-  font-size:14px;
-}
-
-/* ELIMINATORIAS */
-
-.bracket{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-  align-items:center;
-}
-
-.round h3{
-  color:var(--purple2);
-  font-size:14px;
-}
-
-.match{
-  padding:15px;
-  margin:12px 0;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:6px;
-  transition:.25s;
-}
-
-.match:hover{
-  border-color:var(--purple2);
-  transform:translateX(4px);
-}
-
-.match div{
-  padding:7px 0;
-}
-
-/* NOTICIAS Y FAQ */
-
-.news{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-}
-
-.news .card{
-  min-height:130px;
-}
-
-.faq details{
-  background:var(--card);
-  border:1px solid var(--line);
-  padding:17px;
-  margin:10px 0;
-  border-radius:6px;
-}
-
-.faq summary{
-  cursor:pointer;
-  font-weight:bold;
-  color:var(--purple2);
-}
-
-.faq p{
-  color:var(--muted);
-}
-
-/* FOOTER */
-
-footer{
-  border-top:1px solid var(--line);
-  background:#000;
-  padding:35px 20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-
-footer strong{
-  color:white;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:800px){
-  .hero{
-    grid-template-columns:1fr;
-    padding-top:55px;
-  }
-
-  .grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .stats{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .bracket{
-    grid-template-columns:repeat(2,1fr);
-  }
-}
-
-@media(max-width:480px){
-  nav{gap:12px}
-  nav a{font-size:11px}
-
-  .grid,.news{
-    grid-template-columns:1fr;
-  }
-
-  .featured{
-    gap:8px;
-    padding:18px;
-  }
-
-  .featured strong{
-    font-size:15px;
-  }
-
-  .timer{gap:4px}
-  .time strong{font-size:20px}
-
-  .featured-players{
-    grid-template-columns:1fr;
-  }
-
-  .santa-flyby{
-    top:145px;
-    font-size:24px;
-  }
+  box-shadow:0 0 8px currentColor;
+  animation:lightGlow 1.8s infinite alternate;
+}
+@keyframes lightGlow {
+  from {opacity:.35;filter:brightness(.7)}
+  to {opacity:1;filter:brightness(1.5)}
+}
+.circuit-line {
+  stroke-dasharray:12 12;
+  animation:circuitMove 5s linear infinite;
+}
+@keyframes circuitMove {
+  to {stroke-dashoffset:-120}
+}
+@media(max-width:600px) {
+  .featured-avatar {width:82px;height:82px;font-size:27px}
+  .featured-match {gap:8px}
+  .countdown-number {min-width:48px;height:55px}
 }
 </style>
 </head>
 
-<body>
+<body class="min-h-screen antialiased">
 
-<!-- FONDO ANIMADO -->
-<div class="background-effects">
-  <div class="circuit-glow one"></div>
-  <div class="circuit-glow two"></div>
-
-  <svg class="circuit" viewBox="0 0 1200 900" preserveAspectRatio="none">
-    <path d="M0 150 H180 V220 H330 V100 H500"/>
-    <path d="M1200 180 H1050 V280 H900 V150 H760"/>
-    <path d="M0 500 H160 V420 H300 V550 H450"/>
-    <path d="M1200 600 H1050 V500 H920 V650 H780"/>
-    <path d="M200 900 V760 H350 V690 H500"/>
-    <path d="M1000 900 V760 H850 V690 H700"/>
-    <polyline points="0,300 100,300 100,350 250,350"/>
-    <polyline points="1200,350 1100,350 1100,400 950,400"/>
+<!-- FONDO ORIGINAL -->
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background" aria-hidden="true">
+  <svg class="h-full w-full opacity-[0.35]" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="circuit" width="120" height="120" patternUnits="userSpaceOnUse">
+        <path d="M0 20 H40 V60 H80 V100 H120 M20 0 V40 H60 V80 H100 V120 M0 90 H30 M90 0 V30" fill="none" stroke="#2B2E36" stroke-width="1.5"></path>
+        <path d="M0 20 H40 V60 H80 V100 H120" fill="none" stroke="#7C3AED" stroke-width="1.5" class="circuit-line" opacity="0.6"></path>
+        <circle cx="40" cy="60" r="2.2" fill="#7C3AED"></circle>
+        <circle cx="80" cy="100" r="2.2" fill="#7C3AED"></circle>
+        <circle cx="20" cy="0" r="1.6" fill="#878FA1"></circle>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#circuit)"></rect>
   </svg>
+  <div class="absolute inset-0" style="background:radial-gradient(60% 50% at 50% 0%,rgba(124,58,237,.12),transparent 70%)"></div>
 </div>
 
-<!-- SANTA Y SUS RENOS -->
-<div class="santa-flyby" aria-hidden="true">
-  <span>🦌 🦌 🛷 🎅</span>
-</div>
+<!-- HEADER -->
+<header class="sticky top-0 z-40 border-b border-line bg-background/90 backdrop-blur">
 
-<header>
-  <div class="lights">
-    <i class="light"></i><i class="light"></i><i class="light"></i>
-    <i class="light"></i><i class="light"></i><i class="light"></i>
-    <i class="light"></i><i class="light"></i><i class="light"></i>
+  <div class="holiday-lights gap-2.5 w-full justify-center border-b border-line/60 bg-card/30 py-1.5" aria-hidden="true">
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:.4s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:.8s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:1.2s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:1.6s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:.4s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:.8s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:1.2s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:1.6s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:.4s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:.8s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:1.2s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:1.6s"></span>
   </div>
 
-  <div class="nav">
-    <a class="logo" href="#inicio">NOVA <span>CHAMPIONS 64</span></a>
+  <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 md:px-8">
 
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#grupos">Grupos</a>
-      <a href="#calendario">Calendario</a>
-      <a href="#clasificacion">Clasificación</a>
-      <a href="#noticias">Noticias</a>
-      <a href="#eliminatorias">Eliminatorias</a>
-      <a href="#terminos">Términos</a>
+    <a href="/" class="flex min-w-0 items-center gap-2.5">
+      <span class="hex-clip flex size-10 shrink-0 items-center justify-center overflow-hidden bg-card border border-primary/60 shadow-[0_0_12px_rgba(124,58,237,0.5)]">
+        <img src="https://assets.sitenovaugc.com/website-uploads/a806cc5d-7a9a-47a4-b7cf-c2fa708a0f1d/att_vAJZ1kxvIvYW.webp" width="1536" height="1024" alt="Escudo de NOVA CHAMPIONS 64" class="size-full scale-[1.3] object-contain">
+      </span>
+
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span class="flex items-center gap-1.5 truncate font-display text-base font-bold tracking-wide text-foreground md:text-lg">
+          NOVA CHAMPIONS 64
+          <svg viewBox="0 0 48 48" fill="none" class="size-4 shrink-0 md:size-5" aria-hidden="true">
+            <polygon points="24,3 40,12 40,30 24,39 8,30 8,12" fill="none" stroke="#D9A441" stroke-width="1.6"></polygon>
+            <path d="M24 14v4" stroke="#C62828" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M24 20l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" fill="#D9A441"></path>
+          </svg>
+        </span>
+        <span class="truncate font-mono text-[10px] tracking-wide text-accent-2/70 md:text-xs">Patrocinador: Vandru</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-6 md:flex">
+      <a href="/" aria-current="page" class="font-display text-sm font-medium tracking-wide text-primary">Inicio</a>
+      <a href="/grupos/" class="font-display text-sm font-medium tracking-wide text-muted-foreground hover:text-primary">Grupos</a>
+      <a href="/calendario/" class="font-display text-sm font-medium tracking-wide text-muted-foreground hover:text-primary">Calendario</a>
+      <a href="/clasificacion/" class="font-display text-sm font-medium tracking-wide text-muted-foreground hover:text-primary">Clasificación</a>
+      <a href="/noticias/" class="font-display text-sm font-medium tracking-wide text-muted-foreground hover:text-primary">Noticias</a>
+      <a href="/eliminatorias/" class="font-display text-sm font-medium tracking-wide text-muted-foreground hover:text-primary">Eliminatorias</a>
+      <a href="/terminos/" class="font-display text-sm font-medium tracking-wide text-muted-foreground hover:text-primary">Términos</a>
     </nav>
+
+    <div class="flex items-center gap-2">
+      <button id="soundToggle" type="button" aria-label="Activar sonido ambiental" title="Sonido ambiental" class="hex-clip inline-flex size-10 shrink-0 items-center justify-center border border-line bg-card text-muted-foreground hover:border-primary/60 hover:text-primary">
+        <svg id="soundIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+          <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"></path>
+          <path d="m16.5 14.5 5-5"></path>
+          <path d="m16.5 9.5 5 5"></path>
+        </svg>
+      </button>
+
+      <div data-mobile-nav class="md:hidden">
+        <button type="button" data-menu-open aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav" class="inline-flex size-11 items-center justify-center text-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <div id="mobile-nav" data-menu hidden class="fixed inset-0 z-50">
+          <div data-menu-close class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+          <div class="absolute inset-y-0 right-0 flex flex-col w-full max-w-xs bg-card border-l border-line px-6 py-6">
+            <button type="button" data-menu-close aria-label="Cerrar menú" class="inline-flex size-11 items-center justify-center self-end text-foreground">✕</button>
+            <nav aria-label="Menú" class="flex flex-col mt-8 gap-2">
+              <a href="/" class="flex min-h-11 items-center border-b border-line/60">Inicio</a>
+              <a href="/grupos/" class="flex min-h-11 items-center border-b border-line/60">Grupos</a>
+              <a href="/calendario/" class="flex min-h-11 items-center border-b border-line/60">Calendario</a>
+              <a href="/clasificacion/" class="flex min-h-11 items-center border-b border-line/60">Clasificación</a>
+              <a href="/noticias/" class="flex min-h-11 items-center border-b border-line/60">Noticias</a>
+              <a href="/eliminatorias/" class="flex min-h-11 items-center border-b border-line/60">Eliminatorias</a>
+              <a href="/terminos/" class="flex min-h-11 items-center border-b border-line/60">Términos</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
 
-<section class="hero" id="inicio">
-  <div>
-    <span class="tag">PRÓXIMAMENTE</span>
+<!-- HERO ORIGINAL -->
+<section class="relative mx-auto max-w-[1280px] overflow-hidden px-4 py-20 md:px-8 md:py-28">
 
-    <h1>NOVA <span>CHAMPIONS 64</span></h1>
+  <svg viewBox="0 0 400 400" fill="none" class="pointer-events-none absolute -left-20 top-0 h-full w-[60%] opacity-70 md:-left-10" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="ledgrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.55"></stop>
+        <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#ledgrad)" stroke-width="3" stroke-linecap="round">
+      <line x1="20" y1="380" x2="200" y2="20"></line>
+      <line x1="80" y1="380" x2="260" y2="20"></line>
+      <line x1="140" y1="380" x2="320" y2="20"></line>
+      <line x1="200" y1="380" x2="380" y2="20"></line>
+    </g>
+  </svg>
 
-    <p class="subtitle">
-      Jueves 7 de enero de 2027 · Transmisión oficial en vivo
-    </p>
-
-    <p class="muted">
-      Torneo individual de Super Mario 64 a eliminación directa.
-      Dieciséis jugadores, ocho grupos y un solo camino hasta la final.
-    </p>
-
-    <div class="buttons">
-      <a class="btn" href="#grupos">Ver grupos</a>
-      <a class="btn secondary" href="https://discord.gg/novachampions64" target="_blank" rel="noopener">Discord oficial</a>
-    </div>
+  <!-- NIEVE -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <span class="snow-particle" style="left:0%;width:3px;height:3px;opacity:.35;animation-duration:10s"></span>
+    <span class="snow-particle" style="left:7%;width:4px;height:4px;opacity:.5;animation-duration:12.5s;animation-delay:-1.3s"></span>
+    <span class="snow-particle" style="left:13%;width:5px;height:5px;opacity:.65;animation-duration:15s;animation-delay:-2.6s"></span>
+    <span class="snow-particle" style="left:20%;width:3px;height:3px;opacity:.5;animation-duration:20s;animation-delay:-5.2s"></span>
+    <span class="snow-particle" style="left:27%;width:4px;height:4px;opacity:.65;animation-duration:22.5s;animation-delay:-6.5s"></span>
+    <span class="snow-particle" style="left:34%;width:6px;height:6px;opacity:.5;animation-duration:12.5s;animation-delay:-9.1s"></span>
+    <span class="snow-particle" style="left:40%;width:3px;height:3px;opacity:.65;animation-duration:15s;animation-delay:-10.4s"></span>
+    <span class="snow-particle" style="left:47%;width:5px;height:5px;opacity:.5;animation-duration:20s"></span>
+    <span class="snow-particle" style="left:54%;width:6px;height:6px;opacity:.65;animation-duration:22.5s;animation-delay:-1.3s"></span>
+    <span class="snow-particle" style="left:61%;width:4px;height:4px;opacity:.5;animation-duration:12.5s;animation-delay:-3.9s"></span>
+    <span class="snow-particle" style="left:68%;width:5px;height:5px;opacity:.65;animation-duration:15s;animation-delay:-5.2s"></span>
+    <span class="snow-particle" style="left:75%;width:3px;height:3px;opacity:.5;animation-duration:20s;animation-delay:-7.8s"></span>
+    <span class="snow-particle" style="left:81%;width:4px;height:4px;opacity:.65;animation-duration:22.5s;animation-delay:-9.1s"></span>
+    <span class="snow-particle" style="left:88%;width:6px;height:6px;opacity:.5;animation-duration:12.5s;animation-delay:-11.7s"></span>
+    <span class="snow-particle" style="left:95%;width:3px;height:3px;opacity:.65;animation-duration:15s"></span>
   </div>
 
-  <div class="countdown">
-    <h2>CUENTA REGRESIVA</h2>
+  <!-- SANTA Y RENOS -->
+  <div class="santa-drift pointer-events-none absolute left-0 top-8 h-10 w-40 md:top-10 md:h-12 md:w-56" aria-hidden="true">
+    <svg viewBox="0 0 260 60" class="h-full w-full text-inverse opacity-80" style="filter:drop-shadow(0 0 5px rgba(124,58,237,0.6))" fill="currentColor">
+      <g>
+        <ellipse cx="20" cy="26" rx="14" ry="9"></ellipse>
+        <path d="M32 20 Q40 14 42 22 Q38 20 34 22 Z"></path>
+        <path d="M40 14 L36 4 M40 14 L44 4 M40 14 L40 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+        <rect x="10" y="33" width="3" height="10" rx="1.5"></rect>
+        <rect x="18" y="34" width="3" height="10" rx="1.5"></rect>
+        <rect x="26" y="34" width="3" height="10" rx="1.5"></rect>
+        <rect x="32" y="33" width="3" height="10" rx="1.5"></rect>
+      </g>
+      <g transform="translate(38,0)">
+        <ellipse cx="20" cy="26" rx="14" ry="9"></ellipse>
+        <path d="M32 20 Q40 14 42 22 Q38 20 34 22 Z"></path>
+        <path d="M40 14 L36 4 M40 14 L44 4 M40 14 L40 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+        <rect x="10" y="33" width="3" height="10" rx="1.5"></rect>
+        <rect x="18" y="34" width="3" height="10" rx="1.5"></rect>
+        <rect x="26" y="34" width="3" height="10" rx="1.5"></rect>
+        <rect x="32" y="33" width="3" height="10" rx="1.5"></rect>
+      </g>
+      <g transform="translate(76,0)">
+        <ellipse cx="20" cy="26" rx="14" ry="9"></ellipse>
+        <path d="M32 20 Q40 14 42 22 Q38 20 34 22 Z"></path>
+        <path d="M40 14 L36 4 M40 14 L44 4 M40 14 L40 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+        <rect x="10" y="33" width="3" height="10" rx="1.5"></rect>
+        <rect x="18" y="34" width="3" height="10" rx="1.5"></rect>
+        <rect x="26" y="34" width="3" height="10" rx="1.5"></rect>
+        <rect x="32" y="33" width="3" height="10" rx="1.5"></rect>
+      </g>
+      <path d="M100 30 C112 36, 124 36, 148 32" stroke="currentColor" stroke-width="1.4" fill="none" opacity="0.65"></path>
+      <g transform="translate(150,0)">
+        <path d="M0 30 Q0 18 14 16 L46 16 Q52 16 52 22 L52 34 Q52 38 48 38 L34 38 L28 46 L20 46 L25 38 L6 38 Q0 38 0 32 Z"></path>
+        <circle cx="20" cy="8" r="7"></circle>
+        <path d="M13 6 Q20 -4 29 4 Q24 4 20 6 Q16 4 13 6 Z"></path>
+        <circle cx="29" cy="3" r="2"></circle>
+        <path d="M10 16 Q20 8 32 14 Q36 18 34 24 L8 24 Q6 18 10 16 Z"></path>
+      </g>
+    </svg>
+  </div>
 
-    <div class="timer">
-      <div class="time"><strong id="days">00</strong><small>DÍAS</small></div>
-      <div class="time"><strong id="hours">00</strong><small>HORAS</small></div>
-      <div class="time"><strong id="minutes">00</strong><small>MINUTOS</small></div>
-      <div class="time"><strong id="seconds">00</strong><small>SEGUNDOS</small></div>
+  <div class="relative grid items-center gap-10 lg:grid-cols-[60%_40%] lg:gap-14">
+
+    <div class="flex flex-col gap-6">
+
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 120 70" fill="none" class="h-14 w-auto" aria-hidden="true">
+          <polygon points="20,4 34,12 34,28 20,36 6,28 6,12" fill="none" stroke="#7C3AED" stroke-width="2"></polygon>
+          <polygon points="48,16 58,22 58,34 48,40 38,34 38,22" fill="none" stroke="#878FA1" stroke-width="1.5" opacity=".55"></polygon>
+          <polygon points="72,4 86,12 86,28 72,36 58,28 58,12" fill="none" stroke="#7C3AED" stroke-width="1.5" opacity=".4"></polygon>
+          <circle cx="20" cy="20" r="3" fill="#7C3AED"></circle>
+        </svg>
+        <svg viewBox="0 0 48 48" fill="none" class="size-7 opacity-90" aria-hidden="true">
+          <polygon points="24,3 40,12 40,30 24,39 8,30 8,12" fill="none" stroke="#D9A441" stroke-width="1.6"></polygon>
+          <path d="M24 14v4" stroke="#C62828" stroke-width="1.6" stroke-linecap="round"></path>
+          <path d="M24 20l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" fill="#D9A441"></path>
+        </svg>
+      </div>
+
+      <span class="breathe-border inline-flex w-fit items-center gap-2 rounded-sm border border-primary/50 bg-primary/10 px-3 py-1.5 font-display text-xs font-bold tracking-widest text-primary">PRÓXIMAMENTE</span>
+
+      <h1 class="font-display text-4xl leading-[1.05] font-bold text-foreground md:text-6xl">NOVA CHAMPIONS 64</h1>
+
+      <p class="font-display text-base font-bold tracking-wide text-primary md:text-lg">Jueves 7 de enero de 2027 · Transmisión oficial en vivo</p>
+
+      <p class="max-w-prose text-base text-muted-foreground md:text-lg">Torneo individual de esports a eliminación directa 1 vs 1. Dieciséis jugadores, ocho grupos y un solo camino hasta la final.</p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+
+        <button id="calendarButton" class="component-button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 18h6"></path>
+            <path d="M16 2v3"></path>
+            <path d="M19 15v6"></path>
+            <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3"></path>
+            <path d="M3 9h18"></path>
+            <path d="M8 2v3"></path>
+          </svg>
+          Agregar al calendario (.ics)
+        </button>
+
+        <a href="https://discord.gg/novachampions64" target="_blank" rel="noopener noreferrer" class="font-display text-sm font-bold tracking-wide text-foreground underline-offset-4 hover:text-primary hover:underline">Seguir la transmisión →</a>
+
+      </div>
     </div>
 
-    <p class="muted">Jueves, 7 de enero de 2027</p>
+    <!-- CUENTA REGRESIVA FUNCIONAL -->
+    <div class="w-full">
+      <div class="panel-cut circuit-glow breathe-border frost-glow relative w-full overflow-hidden rotate-0 border border-primary/40 bg-card p-6 sm:rotate-2 sm:p-8">
+
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <span class="snow-particle" style="left:5%;width:3px;height:3px;animation-duration:11s"></span>
+          <span class="snow-particle" style="left:25%;width:4px;height:4px;animation-duration:13s;animation-delay:-3s"></span>
+          <span class="snow-particle" style="left:45%;width:5px;height:5px;animation-duration:16s;animation-delay:-5s"></span>
+          <span class="snow-particle" style="left:65%;width:3px;height:3px;animation-duration:18s;animation-delay:-8s"></span>
+          <span class="snow-particle" style="left:85%;width:4px;height:4px;animation-duration:14s;animation-delay:-4s"></span>
+        </div>
+
+        <span class="pointer-events-none absolute -top-2 right-6 h-3 w-3 rounded-full bg-white opacity-70 blur-[1px]"></span>
+        <span class="pointer-events-none absolute top-1 left-10 h-2 w-2 rounded-full bg-white opacity-50 blur-[1px]"></span>
+
+        <p class="mb-5 text-center font-display text-xs font-bold tracking-widest text-primary uppercase sm:text-left">Cuenta regresiva</p>
+
+        <div class="flex items-center justify-center gap-2 sm:gap-3">
+          <div class="countdown-unit">
+            <div id="days" class="countdown-number">000</div>
+            <span class="countdown-label">Días</span>
+          </div>
+          <div class="countdown-unit">
+            <div id="hours" class="countdown-number">00</div>
+            <span class="countdown-label">Horas</span>
+          </div>
+          <div class="countdown-unit">
+            <div id="minutes" class="countdown-number">00</div>
+            <span class="countdown-label">Minutos</span>
+          </div>
+          <div class="countdown-unit">
+            <div id="seconds" class="countdown-number">00</div>
+            <span class="countdown-label">Segundos</span>
+          </div>
+        </div>
+
+        <p id="countdownStatus" class="mt-5 text-center font-display text-sm font-bold tracking-wide text-foreground sm:text-left">Jueves, 7 de enero de 2027</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<div class="stats">
-  <div class="stat"><strong>7 de enero</strong>Fecha de inicio</div>
-  <div class="stat"><strong>1 vs 1</strong>Formato</div>
-  <div class="stat"><strong>16</strong>Jugadores</div>
-  <div class="stat"><strong>8 grupos</strong>Fase inicial</div>
-</div>
+<!-- DATOS DEL TORNEO -->
+<section class="mx-auto max-w-[1280px] px-4 pb-16 md:px-8">
+  <div class="flex gap-4 overflow-x-auto pb-2 sm:overflow-visible sm:flex-wrap">
 
-<!-- JUGADORES DESTACADOS EN INICIO -->
-
-<section id="destacados">
-  <h2 class="section-title">Jugadores destacados</h2>
-  <p class="section-desc">Los protagonistas del torneo anterior.</p>
-
-  <div class="featured-players">
-
-    <div class="featured-player champion">
-      <div class="player-award">🏆 CAMPEÓN ANTERIOR</div>
-      <div class="player-name">PONSA</div>
-      <p class="muted">Ganador del anterior torneo NOVA.</p>
+    <div class="hex-clip flex min-w-[150px] shrink-0 flex-col items-center justify-center gap-1 border border-line bg-card px-4 py-5 text-center">
+      <span class="font-display text-sm font-bold text-primary">7 de enero de 2027</span>
+      <span class="text-[11px] tracking-wide text-muted-foreground">Fecha de inicio</span>
     </div>
 
-    <div class="featured-player runner-up">
-      <div class="player-award">🥈 SUBCAMPEÓN ANTERIOR</div>
-      <div class="player-name">JAVIERKPEX4</div>
-      <p class="muted">Segundo lugar del anterior torneo NOVA.</p>
+    <div class="hex-clip flex min-w-[150px] shrink-0 flex-col items-center justify-center gap-1 border border-line bg-card px-4 py-5 text-center">
+      <span class="font-display text-sm font-bold text-primary">1v1 eliminación directa</span>
+      <span class="text-[11px] tracking-wide text-muted-foreground">Formato</span>
+    </div>
+
+    <div class="hex-clip flex min-w-[150px] shrink-0 flex-col items-center justify-center gap-1 border border-line bg-card px-4 py-5 text-center">
+      <span class="font-display text-sm font-bold text-primary">16 en 8 grupos</span>
+      <span class="text-[11px] tracking-wide text-muted-foreground">Jugadores</span>
+    </div>
+
+    <div class="hex-clip flex min-w-[150px] shrink-0 flex-col items-center justify-center gap-1 border border-line bg-card px-4 py-5 text-center">
+      <span class="font-display text-sm font-bold text-primary">Gratuita para el público</span>
+      <span class="text-[11px] tracking-wide text-muted-foreground">Transmisión</span>
     </div>
 
   </div>
 </section>
 
 <!-- PRIMER CRUCE -->
+<section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
 
-<section>
-  <h2 class="section-title">Primer cruce confirmado</h2>
-  <p class="section-desc">Primer enfrentamiento del Grupo A.</p>
+  <p class="mb-6 font-display text-xs font-bold tracking-widest text-muted-foreground uppercase">Primer cruce confirmado</p>
 
-  <div class="featured">
-    <strong>PONSA</strong>
-    <span class="vs">VS</span>
-    <strong>EDD_BLOOPERS</strong>
+  <div class="panel-cut flex flex-col items-center gap-6 border border-line bg-card p-8 sm:flex-row sm:justify-between">
+
+    <div class="featured-match">
+      <div class="featured-player">
+        <div class="featured-avatar">P</div>
+        <span class="featured-name text-ponsa">PONSA</span>
+      </div>
+
+      <span class="featured-vs">VS</span>
+
+      <div class="featured-player">
+        <div class="featured-avatar">E</div>
+        <span class="featured-name">EDD_BLOOPERS</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+
+    <span class="group inline-flex items-center gap-2 rounded-sm border border-primary/50 bg-primary/10 px-4 py-2 font-display text-xs font-bold tracking-widest text-primary uppercase shadow-[0_0_18px_-4px_rgba(124,58,237,0.7)]">
+      <svg viewBox="0 0 24 24" class="size-4 shrink-0 fill-none stroke-primary stroke-2" aria-hidden="true">
+        <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"></path>
+        <path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"></path>
+      </svg>
+      <span class="text-ponsa">PONSA</span>&nbsp;· Ganador del anterior torneo
+    </span>
+
+    <span class="group inline-flex items-center gap-2 rounded-sm border border-primary/50 bg-primary/10 px-4 py-2 font-display text-xs font-bold tracking-widest text-primary uppercase shadow-[0_0_18px_-4px_rgba(124,58,237,0.7)]">
+      <svg viewBox="0 0 24 24" class="size-4 shrink-0 fill-none stroke-primary stroke-2" aria-hidden="true">
+        <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"></path>
+        <path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"></path>
+      </svg>
+      <span class="text-javierkpex4-glow">JAVIERKPEX4</span>&nbsp;· Subcampeón del anterior torneo
+    </span>
+
   </div>
 </section>
 
-<!-- GRUPOS -->
+<!-- DESTACADOS -->
+<section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
 
-<section id="grupos">
-  <h2 class="section-title">Grupos del torneo</h2>
-  <p class="section-desc">16 competidores distribuidos en 8 grupos.</p>
+  <p class="mb-8 text-center font-display text-xs font-bold tracking-widest text-muted-foreground uppercase">Destacados del torneo</p>
 
-  <div class="grid">
-    <div class="card">
-      <h3>GRUPO A</h3>
-      <div class="player">ponsa</div>
-      <div class="player">edd_bloopers</div>
+  <div class="flex flex-wrap justify-center gap-8">
+
+    <div class="favorite-card">
+      <div class="favorite-avatar">P</div>
+      <span class="font-display text-sm font-bold text-ponsa">PONSA</span>
     </div>
 
-    <div class="card">
-      <h3>GRUPO B</h3>
-      <div class="player">clawnite</div>
-      <div class="player">dark_jisus</div>
+    <div class="favorite-card">
+      <div class="favorite-avatar">C</div>
+      <span class="font-display text-sm font-bold text-primary">CLAWNITE</span>
     </div>
 
-    <div class="card">
-      <h3>GRUPO C</h3>
-      <div class="player">yuki</div>
-      <div class="player">w4st</div>
+    <div class="favorite-card">
+      <div class="favorite-avatar">L</div>
+      <span class="font-display text-sm font-bold text-primary">LUSMY64</span>
     </div>
 
-    <div class="card">
-      <h3>GRUPO D</h3>
-      <div class="player">andres64</div>
-      <div class="player">lusmy64</div>
+    <div class="favorite-card">
+      <div class="favorite-avatar">T</div>
+      <span class="font-display text-sm font-bold text-primary">TETO64</span>
     </div>
 
-    <div class="card">
-      <h3>GRUPO E</h3>
-      <div class="player">javierkpex4</div>
-      <div class="player">ivannnnn</div>
-    </div>
-
-    <div class="card">
-      <h3>GRUPO F</h3>
-      <div class="player">paulo64</div>
-      <div class="player">teto64</div>
-    </div>
-
-    <div class="card">
-      <h3>GRUPO G</h3>
-      <div class="player">ratark64</div>
-      <div class="player">martin</div>
-    </div>
-
-    <div class="card">
-      <h3>GRUPO H</h3>
-      <div class="player">kati</div>
-      <div class="player">elias</div>
-    </div>
   </div>
 </section>
 
-<!-- CALENDARIO -->
+<!-- TRANSMISIÓN, COMUNIDAD Y PREMIO -->
+<section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
 
-<section id="calendario">
-  <h2 class="section-title">Calendario</h2>
-  <p class="section-desc">Programación de las etapas del campeonato.</p>
+  <div class="panel-cut flex flex-col gap-6 border border-line bg-card p-8 md:flex-row md:items-start md:gap-10 md:p-12">
 
-  <div class="table-wrap">
-    <table>
-      <tr><th>ETAPA</th><th>FECHA</th><th>ESTADO</th></tr>
-      <tr><td>Fase de grupos</td><td>Por confirmar</td><td>Próximamente</td></tr>
-      <tr><td>Octavos de final</td><td>Por confirmar</td><td>Pendiente</td></tr>
-      <tr><td>Cuartos de final</td><td>Por confirmar</td><td>Pendiente</td></tr>
-      <tr><td>Semifinales</td><td>Por confirmar</td><td>Pendiente</td></tr>
-      <tr><td>Gran final</td><td>Por confirmar</td><td>Pendiente</td></tr>
-    </table>
-  </div>
-</section>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" class="size-12 shrink-0 text-primary" aria-hidden="true">
+      <path d="M24 44V24"></path>
+      <path d="M24 24l-8-14"></path>
+      <path d="M24 24l8-14"></path>
+      <circle cx="24" cy="18" r="4"></circle>
+      <path d="M10 8a18 18 0 0 1 28 0"></path>
+      <path d="M15 12a12 12 0 0 1 18 0"></path>
+    </svg>
 
-<!-- CLASIFICACIÓN -->
+    <div class="flex w-full flex-col gap-8">
 
-<section id="clasificacion">
-  <h2 class="section-title">Clasificación</h2>
-  <p class="section-desc">Resultados y posiciones de los participantes.</p>
+      <div class="grid gap-8 md:grid-cols-2">
 
-  <div class="table-wrap">
-    <table>
-      <tr>
-        <th>POS.</th>
-        <th>JUGADOR</th>
-        <th>VICTORIAS</th>
-        <th>DERROTAS</th>
-        <th>PUNTOS</th>
-      </tr>
-      <tr>
-        <td>—</td>
-        <td>Por determinar</td>
-        <td>—</td>
-        <td>—</td>
-        <td>—</td>
-      </tr>
-    </table>
-  </div>
-</section>
+        <div>
+          <h2 class="mb-2 font-display text-xl font-bold text-foreground">Transmisión en vivo</h2>
+          <p class="mb-4 text-sm text-muted-foreground">NOVA CHAMPIONS 64 se transmite en vivo y de forma gratuita. El canal oficial de transmisión es la cuenta de TikTok del torneo; ahí se confirmará el enlace exacto antes del inicio.</p>
 
-<!-- ELIMINATORIAS -->
+          <div class="rounded-md border border-primary/30 bg-background p-4">
+            <p class="font-display text-sm font-bold text-primary">TRANSMISIÓN OFICIAL</p>
+            <p class="mt-2 text-sm text-muted-foreground">El enlace de la transmisión se anunciará antes del torneo.</p>
+            <a href="https://discord.gg/novachampions64" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-bold text-primary hover:underline">Avisos en Discord →</a>
+          </div>
+        </div>
 
-<section id="eliminatorias">
-  <h2 class="section-title">Eliminatorias</h2>
-  <p class="section-desc">El camino hacia el campeonato.</p>
+        <div>
+          <h2 class="mb-2 font-display text-xl font-bold text-foreground">Soporte y comunidad</h2>
+          <p class="text-sm text-muted-foreground">Para dudas sobre el torneo, confirmación de horarios o soporte técnico durante la transmisión, el canal oficial es el servidor de Discord del torneo (enlace en el pie de página) y el correo de la organización.</p>
 
-  <div class="bracket">
-    <div class="round">
-      <h3>OCTAVOS</h3>
-      <div class="match">Cruce 1<br>Por definir</div>
-      <div class="match">Cruce 2<br>Por definir</div>
-      <div class="match">Cruce 3<br>Por definir</div>
-      <div class="match">Cruce 4<br>Por definir</div>
+          <a href="https://discord.gg/novachampions64" target="_blank" rel="noopener noreferrer" class="component-button mt-4">Entrar al Discord</a>
+        </div>
+
+      </div>
+
+      <div class="border-t border-line pt-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-2xl">🏆</span>
+          <div>
+            <h3 class="font-display text-lg font-bold text-foreground">Premio del torneo</h3>
+            <p class="text-sm text-muted-foreground">La información oficial del premio se anunciará por la organización.</p>
+          </div>
+        </div>
+      </div>
+
     </div>
-
-    <div class="round">
-      <h3>CUARTOS</h3>
-      <div class="match">Ganador 1</div>
-      <div class="match">Ganador 2</div>
-      <div class="match">Ganador 3</div>
-      <div class="match">Ganador 4</div>
-    </div>
-
-    <div class="round">
-      <h3>SEMIFINALES</h3>
-      <div class="match">Semifinal 1</div>
-      <div class="match">Semifinal 2</div>
-    </div>
-
-    <div class="round">
-      <h3>GRAN FINAL</h3>
-      <div class="match">🏆<br>Campeón por definir</div>
-    </div>
-  </div>
-</section>
-
-<!-- TRANSMISIÓN -->
-
-<section>
-  <h2 class="section-title">Transmisión en vivo</h2>
-
-  <div class="card">
-    <h3>EN DIRECTO</h3>
-
-    <p class="muted">
-      NOVA CHAMPIONS 64 se transmite en vivo y de forma gratuita.
-      El enlace oficial se anunciará antes del inicio.
-    </p>
-
-    <a class="btn" href="https://discord.gg/novachampions64" target="_blank" rel="noopener">
-      Comunidad oficial
-    </a>
   </div>
 </section>
 
 <!-- NOTICIAS -->
+<section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
 
-<section id="noticias">
-  <h2 class="section-title">Últimas noticias</h2>
-  <p class="section-desc">Información y novedades de NOVA CHAMPIONS 64.</p>
+  <div class="mb-6 flex items-center justify-between">
+    <h2 class="font-display text-xl font-bold text-foreground">Últimas noticias</h2>
+    <a href="/noticias/" class="text-sm font-medium text-primary hover:underline">Ver todas →</a>
+  </div>
 
-  <div class="news">
-    <div class="card">
-      <h3>🏆 NOVA CHAMPIONS 64</h3>
-      <p class="muted">Se prepara el próximo campeonato.</p>
+  <div class="flex flex-col divide-y divide-line">
+
+    <div class="news-card">
+      <div class="news-icon">🏆</div>
+      <div class="flex flex-1 flex-col gap-2">
+        <span class="text-xs font-bold tracking-widest text-primary">NOVA CHAMPIONS 64</span>
+        <h3 class="font-display text-base font-bold text-foreground">El torneo se prepara para comenzar</h3>
+        <p class="text-sm text-muted-foreground">Dieciséis jugadores competirán por el campeonato.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>🎮 16 participantes</h3>
-      <p class="muted">Ocho grupos competirán por avanzar.</p>
+    <div class="news-card">
+      <div class="news-icon">⚔️</div>
+      <div class="flex flex-1 flex-col gap-2">
+        <span class="text-xs font-bold tracking-widest text-primary">ENFRENTAMIENTO</span>
+        <h3 class="font-display text-base font-bold text-foreground">PONSA vs EDD_BLOOPERS</h3>
+        <p class="text-sm text-muted-foreground">Primer cruce confirmado del torneo.</p>
+      </div>
     </div>
+
   </div>
 </section>
 
-<!-- PREGUNTAS FRECUENTES -->
+<!-- FAQ FUNCIONAL -->
+<section class="mx-auto max-w-[720px] px-4 pb-24 md:px-8">
 
-<section>
-  <h2 class="section-title">Preguntas frecuentes</h2>
+  <h2 class="mb-6 font-display text-xl font-bold text-foreground">Preguntas frecuentes</h2>
 
-  <div class="faq">
-    <details>
-      <summary>¿Qué es NOVA CHAMPIONS 64?</summary>
-      <p>Es un torneo individual de Super Mario 64.</p>
-    </details>
-
-    <details>
-      <summary>¿Cuántos jugadores participan?</summary>
-      <p>El formato anunciado contempla 16 jugadores.</p>
-    </details>
-
-    <details>
-      <summary>¿La transmisión es gratuita?</summary>
-      <p>Sí, la transmisión está anunciada como gratuita.</p>
-    </details>
-
-    <details>
-      <summary>¿Dónde puedo consultar los resultados?</summary>
-      <p>En las secciones de clasificación y eliminatorias de esta página.</p>
-    </details>
-
-    <details>
-      <summary>¿Dónde puedo contactar a la organización?</summary>
-      <p>En el Discord oficial del torneo.</p>
-    </details>
+  <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+      ¿Cuándo comienza NOVA CHAMPIONS 64?
+      <span class="faq-arrow">⌄</span>
+    </button>
+    <div class="faq-answer">El torneo está programado para comenzar el jueves 7 de enero de 2027.</div>
   </div>
-</section>
 
-<!-- TÉRMINOS -->
-
-<section id="terminos">
-  <h2 class="section-title">Términos de uso</h2>
-
-  <div class="card">
-    <p class="muted">
-      NOVA CHAMPIONS 64 es un torneo independiente.
-      Los resultados, calendario, clasificación y noticias son
-      publicados por la organización. Los participantes deben
-      respetar las reglas y decisiones oficiales del torneo.
-    </p>
+  <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+      ¿Cuántos jugadores participan?
+      <span class="faq-arrow">⌄</span>
+    </button>
+    <div class="faq-answer">Participan 16 jugadores distribuidos en 8 grupos.</div>
   </div>
+
+  <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+      ¿El torneo se transmite en vivo?
+      <span class="faq-arrow">⌄</span>
+    </button>
+    <div class="faq-answer">Sí. La transmisión será gratuita y el enlace oficial se anunciará antes del inicio.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+      ¿Dónde puedo consultar los resultados?
+      <span class="faq-arrow">⌄</span>
+    </button>
+    <div class="faq-answer">Los resultados, grupos, calendario y clasificación estarán disponibles en las secciones correspondientes de esta página.</div>
+  </div>
+
 </section>
 
 </main>
 
-<footer>
-  <strong>NOVA CHAMPIONS 64</strong>
-  <p>Torneo individual de esports · Organizado de forma independiente.</p>
-  <p>Discord: discord.gg/novachampions64</p>
-  <p>Patrocinador: Vandru</p>
-  <p>© 2026-2027 NOVA CHAMPIONS 64. Todos los derechos reservados.</p>
+<!-- FOOTER -->
+<footer class="border-t border-line bg-card/40">
+
+  <div class="holiday-lights gap-2.5 w-full justify-center border-b border-line/60 bg-card/20 py-1.5" aria-hidden="true">
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:.4s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:.8s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:1.2s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:1.6s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:.4s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:.8s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:1.2s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:1.6s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:.4s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828;animation-delay:.8s"></span>
+    <span class="holiday-light" style="color:#D9A441;background-color:#D9A441;animation-delay:1.2s"></span>
+    <span class="holiday-light" style="color:#1E7A46;background-color:#1E7A46;animation-delay:1.6s"></span>
+    <span class="holiday-light" style="color:#C62828;background-color:#C62828"></span>
+  </div>
+
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 py-10 md:px-8 md:flex-row md:items-start md:justify-between md:gap-16">
+
+    <div class="max-w-sm">
+      <p class="font-display text-sm font-bold tracking-wide text-foreground">NOVA CHAMPIONS 64</p>
+      <p class="mt-2 text-sm text-muted-foreground">Torneo individual de esports, 1 vs 1 a eliminación directa. Organizado de forma independiente.</p>
+    </div>
+
+    <dl class="flex flex-col gap-4 text-sm sm:flex-row sm:gap-10">
+
+      <div>
+        <dt class="font-display text-xs font-bold tracking-widest text-muted-foreground">CONTACTO</dt>
+        <dd class="mt-2 text-foreground">
+          <a href="https://discord.gg/novachampions64" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Discord: discord.gg/novachampions64</a>
+        </dd>
+      </div>
+
+      <div class="max-w-xs">
+        <dt class="font-display text-xs font-bold tracking-widest text-muted-foreground">AVISO</dt>
+        <dd class="mt-2 text-muted-foreground">Todos los datos del torneo (calendario, resultados, clasificación y noticias) se gestionan manualmente por la organización. Esta página es de solo lectura.</dd>
+      </div>
+
+    </dl>
+  </div>
+
+  <p class="mx-auto flex max-w-[1280px] flex-col gap-1 border-t border-line/60 px-4 py-6 text-xs text-muted-foreground md:px-8 md:flex-row md:items-center md:justify-between">
+    <span>© 2026-2027 NOVA CHAMPIONS 64. Todos los derechos reservados.</span>
+    <a href="/terminos/" class="hover:text-primary">Términos de uso</a>
+  </p>
+
 </footer>
 
 <script>
-function animateNumber(element,value){
-  if(element.textContent !== value){
-    element.classList.remove("changed");
-    void element.offsetWidth;
-    element.textContent = value;
-    element.classList.add("changed");
+/* MENÚ MÓVIL */
+const mobileNav = document.querySelector("[data-mobile-nav]");
+
+if (mobileNav) {
+  const menu = mobileNav.querySelector("[data-menu]");
+  const openButton = mobileNav.querySelector("[data-menu-open]");
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    openButton.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+
+    if (open) {
+      menu.querySelector("a,button")?.focus();
+    } else {
+      openButton.focus();
+    }
   }
+
+  openButton.addEventListener("click", () => setMenu(true));
+
+  menu.querySelectorAll("[data-menu-close], a").forEach(element => {
+    element.addEventListener("click", () => setMenu(false));
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setMenu(false);
+    }
+  });
 }
 
-function updateCountdown(){
-  const target = new Date("2027-01-07T00:00:00-07:00").getTime();
+/* CUENTA REGRESIVA */
+const tournamentDate = new Date("2027-01-07T00:00:00-07:00").getTime();
+
+function updateCountdown() {
   const now = Date.now();
+  const distance = tournamentDate - now;
 
-  let diff = target - now;
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
+  const statusElement = document.getElementById("countdownStatus");
 
-  if(diff < 0) diff = 0;
+  if (distance <= 0) {
+    daysElement.textContent = "00";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+    statusElement.textContent = "¡NOVA CHAMPIONS 64 HA COMENZADO!";
+    return;
+  }
 
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor(diff / 3600000) % 24;
-  const minutes = Math.floor(diff / 60000) % 60;
-  const seconds = Math.floor(diff / 1000) % 60;
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
 
-  animateNumber(
-    document.getElementById("days"),
-    String(days).padStart(2,"0")
-  );
+  const values = [
+    [daysElement, String(days).padStart(3, "0")],
+    [hoursElement, String(hours).padStart(2, "0")],
+    [minutesElement, String(minutes).padStart(2, "0")],
+    [secondsElement, String(seconds).padStart(2, "0")]
+  ];
 
-  animateNumber(
-    document.getElementById("hours"),
-    String(hours).padStart(2,"0")
-  );
-
-  animateNumber(
-    document.getElementById("minutes"),
-    String(minutes).padStart(2,"0")
-  );
-
-  animateNumber(
-    document.getElementById("seconds"),
-    String(seconds).padStart(2,"0")
-  );
+  values.forEach(([element, value]) => {
+    if (element.textContent !== value) {
+      element.textContent = value;
+      element.classList.remove("changed");
+      void element.offsetWidth;
+      element.classList.add("changed");
+    }
+  });
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
+
+/* BOTÓN PARA AGREGAR AL CALENDARIO */
+document.getElementById("calendarButton").addEventListener("click", () => {
+  const event = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//NOVA CHAMPIONS 64//ES",
+    "BEGIN:VEVENT",
+    "UID:nova-champions-64-20270107@nova",
+    "DTSTAMP:20261228T120000Z",
+    "DTSTART:20270107T070000Z",
+    "SUMMARY:NOVA CHAMPIONS 64",
+    "DESCRIPTION:Torneo individual de esports 1 vs 1. 16 jugadores y 8 grupos.",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([event], {type:"text/calendar;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "nova-champions-64.ics";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+});
+
+/* PREGUNTAS FRECUENTES */
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.closest(".faq-item");
+    const isOpen = item.classList.contains("open");
+
+    document.querySelectorAll(".faq-item").forEach(other => {
+      other.classList.remove("open");
+      other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+    });
+
+    if (!isOpen) {
+      item.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+/* BOTÓN DE SONIDO */
+const soundButton = document.getElementById("soundToggle");
+const soundIcon = document.getElementById("soundIcon");
+let soundEnabled = false;
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+
+soundButton.addEventListener("click", async () => {
+  soundEnabled = !soundEnabled;
+
+  if (soundEnabled) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioContext = new AudioContextClass();
+
+      oscillator = audioContext.createOscillator();
+      gainNode = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 110;
+      gainNode.gain.value = 0.008;
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      oscillator.start();
+
+      soundIcon.innerHTML = `
+        <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"></path>
+        <path d="M15 9a5 5 0 0 1 0 6"></path>
+        <path d="M18 5a10 10 0 0 1 0 14"></path>
+      `;
+      soundButton.title = "Desactivar sonido";
+    } catch (error) {
+      soundEnabled = false;
+      soundButton.title = "Sonido no disponible";
+    }
+  } else {
+    if (oscillator) {
+      oscillator.stop();
+      oscillator = null;
+    }
+
+    if (audioContext) {
+      audioContext.close();
+      audioContext = null;
+    }
+
+    soundIcon.innerHTML = `
+      <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"></path>
+      <path d="m16.5 14.5 5-5"></path>
+      <path d="m16.5 9.5 5 5"></path>
+    `;
+    soundButton.title = "Activar sonido";
+  }
+});
 </script>
 
 </body>
