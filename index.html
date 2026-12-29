@@ -16,13 +16,11 @@
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-<!-- CSS original de SiteNova -->
 <link rel="stylesheet" href="https://assets.sitenovaugc.com/websites/79bf9d1d-4962-43ba-84ec-43d815bdef61/plan_zaw4yqx_8Dum/gen_Wlk5MIxCEtYV/dist/_astro/Layout.EZsfrQWl.css">
 
 <script defer src="https://ub.sitenova.com/ub/sitenova/analytics/script.js" data-sitenova-analytics></script>
 
 <style>
-/* Componentes que antes dependían de SiteNova */
 .countdown-number {
   display:flex;
   align-items:center;
@@ -52,7 +50,12 @@
   margin-top:7px;
   text-transform:uppercase;
 }
-.countdown-unit {display:flex;flex-direction:column;align-items:center;gap:3px}
+.countdown-unit {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+}
 .featured-match {
   display:flex;
   align-items:center;
@@ -244,7 +247,7 @@
 
 <body class="min-h-screen antialiased">
 
-<!-- FONDO ORIGINAL -->
+<!-- FONDO -->
 <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background" aria-hidden="true">
   <svg class="h-full w-full opacity-[0.35]" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -288,7 +291,6 @@
       <span class="hex-clip flex size-10 shrink-0 items-center justify-center overflow-hidden bg-card border border-primary/60 shadow-[0_0_12px_rgba(124,58,237,0.5)]">
         <img src="https://assets.sitenovaugc.com/website-uploads/a806cc5d-7a9a-47a4-b7cf-c2fa708a0f1d/att_vAJZ1kxvIvYW.webp" width="1536" height="1024" alt="Escudo de NOVA CHAMPIONS 64" class="size-full scale-[1.3] object-contain">
       </span>
-
       <span class="flex min-w-0 flex-col leading-tight">
         <span class="flex items-center gap-1.5 truncate font-display text-base font-bold tracking-wide text-foreground md:text-lg">
           NOVA CHAMPIONS 64
@@ -350,7 +352,7 @@
 
 <main>
 
-<!-- HERO ORIGINAL -->
+<!-- HERO -->
 <section class="relative mx-auto max-w-[1280px] overflow-hidden px-4 py-20 md:px-8 md:py-28">
 
   <svg viewBox="0 0 400 400" fill="none" class="pointer-events-none absolute -left-20 top-0 h-full w-[60%] opacity-70 md:-left-10" aria-hidden="true" preserveAspectRatio="none">
@@ -368,7 +370,6 @@
     </g>
   </svg>
 
-  <!-- NIEVE -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <span class="snow-particle" style="left:0%;width:3px;height:3px;opacity:.35;animation-duration:10s"></span>
     <span class="snow-particle" style="left:7%;width:4px;height:4px;opacity:.5;animation-duration:12.5s;animation-delay:-1.3s"></span>
@@ -387,7 +388,6 @@
     <span class="snow-particle" style="left:95%;width:3px;height:3px;opacity:.65;animation-duration:15s"></span>
   </div>
 
-  <!-- SANTA Y RENOS -->
   <div class="santa-drift pointer-events-none absolute left-0 top-8 h-10 w-40 md:top-10 md:h-12 md:w-56" aria-hidden="true">
     <svg viewBox="0 0 260 60" class="h-full w-full text-inverse opacity-80" style="filter:drop-shadow(0 0 5px rgba(124,58,237,0.6))" fill="currentColor">
       <g>
@@ -455,7 +455,6 @@
       <p class="max-w-prose text-base text-muted-foreground md:text-lg">Torneo individual de esports a eliminación directa 1 vs 1. Dieciséis jugadores, ocho grupos y un solo camino hasta la final.</p>
 
       <div class="flex flex-wrap items-center gap-4 pt-2">
-
         <button id="calendarButton" class="component-button">
           <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 18h6"></path>
@@ -467,13 +466,11 @@
           </svg>
           Agregar al calendario (.ics)
         </button>
-
         <a href="https://discord.gg/novachampions64" target="_blank" rel="noopener noreferrer" class="font-display text-sm font-bold tracking-wide text-foreground underline-offset-4 hover:text-primary hover:underline">Seguir la transmisión →</a>
-
       </div>
     </div>
 
-    <!-- CUENTA REGRESIVA FUNCIONAL -->
+    <!-- CUENTA REGRESIVA -->
     <div class="w-full">
       <div class="panel-cut circuit-glow breathe-border frost-glow relative w-full overflow-hidden rotate-0 border border-primary/40 bg-card p-6 sm:rotate-2 sm:p-8">
 
@@ -488,11 +485,12 @@
         <span class="pointer-events-none absolute -top-2 right-6 h-3 w-3 rounded-full bg-white opacity-70 blur-[1px]"></span>
         <span class="pointer-events-none absolute top-1 left-10 h-2 w-2 rounded-full bg-white opacity-50 blur-[1px]"></span>
 
-        <p class="mb-5 text-center font-display text-xs font-bold tracking-widest text-primary uppercase sm:text-left">Cuenta regresiva</p>
+        <!-- TEXTO SUBIDO UN POQUITO -->
+        <p class="mb-7 -mt-2 text-center font-display text-xs font-bold tracking-widest text-primary uppercase sm:text-left">Cuenta regresiva</p>
 
         <div class="flex items-center justify-center gap-2 sm:gap-3">
           <div class="countdown-unit">
-            <div id="days" class="countdown-number">000</div>
+            <div id="days" class="countdown-number">9</div>
             <span class="countdown-label">Días</span>
           </div>
           <div class="countdown-unit">
@@ -567,7 +565,6 @@
   </div>
 
   <div class="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
-
     <span class="group inline-flex items-center gap-2 rounded-sm border border-primary/50 bg-primary/10 px-4 py-2 font-display text-xs font-bold tracking-widest text-primary uppercase shadow-[0_0_18px_-4px_rgba(124,58,237,0.7)]">
       <svg viewBox="0 0 24 24" class="size-4 shrink-0 fill-none stroke-primary stroke-2" aria-hidden="true">
         <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"></path>
@@ -583,17 +580,14 @@
       </svg>
       <span class="text-javierkpex4-glow">JAVIERKPEX4</span>&nbsp;· Subcampeón del anterior torneo
     </span>
-
   </div>
 </section>
 
 <!-- DESTACADOS -->
 <section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
-
   <p class="mb-8 text-center font-display text-xs font-bold tracking-widest text-muted-foreground uppercase">Destacados del torneo</p>
 
   <div class="flex flex-wrap justify-center gap-8">
-
     <div class="favorite-card">
       <div class="favorite-avatar">P</div>
       <span class="font-display text-sm font-bold text-ponsa">PONSA</span>
@@ -613,13 +607,11 @@
       <div class="favorite-avatar">T</div>
       <span class="font-display text-sm font-bold text-primary">TETO64</span>
     </div>
-
   </div>
 </section>
 
 <!-- TRANSMISIÓN, COMUNIDAD Y PREMIO -->
 <section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
-
   <div class="panel-cut flex flex-col gap-6 border border-line bg-card p-8 md:flex-row md:items-start md:gap-10 md:p-12">
 
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" class="size-12 shrink-0 text-primary" aria-hidden="true">
@@ -632,7 +624,6 @@
     </svg>
 
     <div class="flex w-full flex-col gap-8">
-
       <div class="grid gap-8 md:grid-cols-2">
 
         <div>
@@ -649,7 +640,6 @@
         <div>
           <h2 class="mb-2 font-display text-xl font-bold text-foreground">Soporte y comunidad</h2>
           <p class="text-sm text-muted-foreground">Para dudas sobre el torneo, confirmación de horarios o soporte técnico durante la transmisión, el canal oficial es el servidor de Discord del torneo (enlace en el pie de página) y el correo de la organización.</p>
-
           <a href="https://discord.gg/novachampions64" target="_blank" rel="noopener noreferrer" class="component-button mt-4">Entrar al Discord</a>
         </div>
 
@@ -664,21 +654,18 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- NOTICIAS -->
 <section class="mx-auto max-w-[1280px] px-4 pb-20 md:px-8">
-
   <div class="mb-6 flex items-center justify-between">
     <h2 class="font-display text-xl font-bold text-foreground">Últimas noticias</h2>
     <a href="/noticias/" class="text-sm font-medium text-primary hover:underline">Ver todas →</a>
   </div>
 
   <div class="flex flex-col divide-y divide-line">
-
     <div class="news-card">
       <div class="news-icon">🏆</div>
       <div class="flex flex-1 flex-col gap-2">
@@ -696,13 +683,11 @@
         <p class="text-sm text-muted-foreground">Primer cruce confirmado del torneo.</p>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- FAQ FUNCIONAL -->
+<!-- FAQ -->
 <section class="mx-auto max-w-[720px] px-4 pb-24 md:px-8">
-
   <h2 class="mb-6 font-display text-xl font-bold text-foreground">Preguntas frecuentes</h2>
 
   <div class="faq-item">
@@ -736,7 +721,6 @@
     </button>
     <div class="faq-answer">Los resultados, grupos, calendario y clasificación estarán disponibles en las secciones correspondientes de esta página.</div>
   </div>
-
 </section>
 
 </main>
@@ -771,7 +755,6 @@
     </div>
 
     <dl class="flex flex-col gap-4 text-sm sm:flex-row sm:gap-10">
-
       <div>
         <dt class="font-display text-xs font-bold tracking-widest text-muted-foreground">CONTACTO</dt>
         <dd class="mt-2 text-foreground">
@@ -783,7 +766,6 @@
         <dt class="font-display text-xs font-bold tracking-widest text-muted-foreground">AVISO</dt>
         <dd class="mt-2 text-muted-foreground">Todos los datos del torneo (calendario, resultados, clasificación y noticias) se gestionan manualmente por la organización. Esta página es de solo lectura.</dd>
       </div>
-
     </dl>
   </div>
 
@@ -841,7 +823,7 @@ function updateCountdown() {
   const statusElement = document.getElementById("countdownStatus");
 
   if (distance <= 0) {
-    daysElement.textContent = "00";
+    daysElement.textContent = "0";
     hoursElement.textContent = "00";
     minutesElement.textContent = "00";
     secondsElement.textContent = "00";
@@ -855,7 +837,7 @@ function updateCountdown() {
   const seconds = Math.floor((distance / 1000) % 60);
 
   const values = [
-    [daysElement, String(days).padStart(3, "0")],
+    [daysElement, String(days)],
     [hoursElement, String(hours).padStart(2, "0")],
     [minutesElement, String(minutes).padStart(2, "0")],
     [secondsElement, String(seconds).padStart(2, "0")]
@@ -874,7 +856,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* BOTÓN PARA AGREGAR AL CALENDARIO */
+/* AGREGAR AL CALENDARIO */
 document.getElementById("calendarButton").addEventListener("click", () => {
   const event = [
     "BEGIN:VCALENDAR",
@@ -921,7 +903,7 @@ document.querySelectorAll(".faq-question").forEach(button => {
   });
 });
 
-/* BOTÓN DE SONIDO */
+/* SONIDO */
 const soundButton = document.getElementById("soundToggle");
 const soundIcon = document.getElementById("soundIcon");
 let soundEnabled = false;
