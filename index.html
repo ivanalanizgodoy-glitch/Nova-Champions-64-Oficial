@@ -16,167 +16,722 @@
   --purple2:#a78bfa;
   --text:#f5f3ff;
   --muted:#aaa4bd;
-  --line:#7c3aed;
-  --gold:#d9a441;
+  --line:#5424a5;
+  --gold:#ffd34e;
+  --silver:#c9d1dc;
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+  scroll-behavior:smooth;
+}
+
 body{
   margin:0;
-  background:#000000;
+  background:#000;
   color:var(--text);
   font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
-a{color:inherit;text-decoration:none}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+/* FONDO MORADO CON CIRCUITOS */
+
+.background-effects{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,#241044 0%,transparent 45%),
+    #000;
+}
+
+.circuit{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:.34;
+}
+
+.circuit path,
+.circuit polyline{
+  fill:none;
+  stroke:#7c3aed;
+  stroke-width:2;
+  stroke-dasharray:12 12;
+  animation:circuitMove 12s linear infinite;
+}
+
+@keyframes circuitMove{
+  to{stroke-dashoffset:-240}
+}
+
+.circuit-glow{
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#7c3aed;
+  filter:blur(150px);
+  opacity:.13;
+  animation:glowMove 9s ease-in-out infinite alternate;
+}
+
+.circuit-glow.one{
+  top:10%;
+  left:-150px;
+}
+
+.circuit-glow.two{
+  right:-150px;
+  bottom:10%;
+  animation-delay:2s;
+}
+
+@keyframes glowMove{
+  from{transform:translateY(-30px)}
+  to{transform:translateY(50px)}
+}
+
+/* SANTA PASANDO POR EL FONDO */
+
+.santa-flyby{
+  position:fixed;
+  top:105px;
+  left:-450px;
+  z-index:2;
+  pointer-events:none;
+  white-space:nowrap;
+  font-size:32px;
+  opacity:.9;
+  animation:santaFlight 24s linear infinite;
+}
+
+.santa-flyby span{
+  display:inline-block;
+  filter:drop-shadow(0 0 8px #a78bfa);
+}
+
+@keyframes santaFlight{
+  0%{
+    transform:translateX(0) translateY(0);
+  }
+  25%{
+    transform:translateX(35vw) translateY(-12px);
+  }
+  50%{
+    transform:translateX(75vw) translateY(8px);
+  }
+  100%{
+    transform:translateX(calc(100vw + 500px)) translateY(-5px);
+  }
+}
+
+/* HEADER */
+
 header{
-  position:sticky;top:0;z-index:10;
+  position:sticky;
+  top:0;
+  z-index:10;
   background:#000000ed;
   backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--purple);
 }
+
 .lights{
-  display:flex;justify-content:center;gap:18px;padding:9px;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  padding:9px;
   border-bottom:1px solid var(--line);
 }
+
 .light{
-  width:8px;height:8px;border-radius:50%;
+  width:8px;
+  height:8px;
+  border-radius:50%;
   animation:blink 1s infinite alternate;
 }
+
 .light:nth-child(3n+1){background:#e33}
 .light:nth-child(3n+2){background:#e7c34c;animation-delay:.3s}
 .light:nth-child(3n){background:#35b66b;animation-delay:.6s}
-@keyframes blink{to{opacity:.25;box-shadow:0 0 12px currentColor}}
-.nav{
-  max-width:1200px;margin:auto;padding:15px 20px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:20px;flex-wrap:wrap;
+
+@keyframes blink{
+  to{
+    opacity:.25;
+    box-shadow:0 0 12px currentColor;
+  }
 }
-.logo{font-size:20px;font-weight:900;letter-spacing:1px;color:white}
-.logo span{color:var(--purple2)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{font-size:13px;color:var(--muted)}
-nav a:hover{color:var(--purple2)}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:white;
+}
+
+.logo span{
+  color:var(--purple2);
+}
+
+nav{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  font-size:13px;
+  color:var(--muted);
+  transition:.25s;
+}
+
+nav a:hover{
+  color:var(--purple2);
+  text-shadow:0 0 12px var(--purple);
+}
+
+/* HERO */
+
 .hero{
-  max-width:1200px;margin:auto;padding:85px 20px 65px;
-  display:grid;grid-template-columns:1.2fr .8fr;gap:35px;
+  max-width:1200px;
+  margin:auto;
+  padding:85px 20px 65px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
   align-items:center;
 }
+
 .tag{
-  display:inline-block;padding:8px 13px;
-  border:1px solid var(--purple);color:var(--purple2);
-  background:#7c3aed20;font-size:12px;font-weight:bold;
+  display:inline-block;
+  padding:8px 13px;
+  border:1px solid var(--purple);
+  color:var(--purple2);
+  background:#7c3aed20;
+  font-size:12px;
+  font-weight:bold;
   letter-spacing:2px;
 }
-h1{font-size:clamp(38px,6vw,70px);margin:22px 0 12px;line-height:1}
-h1 span{color:var(--purple2)}
-.subtitle{color:var(--purple2);font-weight:bold}
-p{line-height:1.65}
-.muted{color:var(--muted)}
-.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{
-  display:inline-block;padding:13px 19px;border-radius:5px;
-  background:var(--purple);color:white;font-weight:bold;
-  border:1px solid var(--purple);
+
+h1{
+  font-size:clamp(38px,6vw,70px);
+  margin:22px 0 12px;
+  line-height:1;
 }
-.btn.secondary{background:transparent;border-color:var(--line)}
-.btn:hover{filter:brightness(1.2)}
+
+h1 span{
+  color:var(--purple2);
+}
+
+.subtitle{
+  color:var(--purple2);
+  font-weight:bold;
+}
+
+p{
+  line-height:1.65;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+/* BOTONES ANIMADOS */
+
+.buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.btn{
+  display:inline-block;
+  padding:13px 19px;
+  border-radius:5px;
+  background:var(--purple);
+  color:white;
+  font-weight:bold;
+  border:1px solid var(--purple);
+  transition:transform .2s,box-shadow .2s,background .2s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 22px #7c3aed99;
+  background:#9255f5;
+}
+
+.btn:active{
+  transform:scale(.94);
+}
+
+.btn.secondary{
+  background:transparent;
+  border-color:var(--line);
+}
+
+.btn.secondary:hover{
+  background:#7c3aed25;
+  border-color:var(--purple2);
+}
+
+/* CONTADOR */
+
 .countdown{
   background:#090909;
-  border:1px solid var(--line);border-radius:12px;
-  padding:28px;text-align:center;
+  border:1px solid var(--purple);
+  border-radius:12px;
+  padding:28px;
+  text-align:center;
   box-shadow:0 0 35px #7c3aed25;
+  animation:countdownEntrance 1s ease both;
 }
-.countdown h2{font-size:13px;letter-spacing:3px;color:var(--purple2)}
-.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+
+@keyframes countdownEntrance{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.countdown h2{
+  font-size:13px;
+  letter-spacing:3px;
+  color:var(--purple2);
+}
+
+.timer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
 .time{
-  background:#000000;border:1px solid var(--line);
-  padding:15px 4px;border-radius:5px;
+  background:#000;
+  border:1px solid var(--line);
+  padding:15px 4px;
+  border-radius:5px;
+  transition:.25s;
 }
-.time strong{font-size:27px;display:block}
-.time small{color:var(--muted);font-size:10px}
+
+.time:hover{
+  border-color:var(--purple2);
+  box-shadow:0 0 15px #7c3aed55;
+  transform:translateY(-4px);
+}
+
+.time strong{
+  font-size:27px;
+  display:block;
+  color:white;
+  transition:transform .2s,color .2s;
+}
+
+.time strong.changed{
+  color:var(--purple2);
+  transform:scale(1.13);
+}
+
+.time small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* ESTADÍSTICAS */
+
 .stats{
-  max-width:1200px;margin:0 auto 65px;padding:0 20px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  max-width:1200px;
+  margin:0 auto 65px;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
 }
+
 .stat{
-  background:var(--card);border:1px solid var(--line);
-  padding:20px;text-align:center;border-radius:7px;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:20px;
+  text-align:center;
+  border-radius:7px;
+  transition:.25s;
 }
-.stat strong{display:block;color:var(--purple2);margin-bottom:7px}
-section{max-width:1200px;margin:auto;padding:30px 20px 65px}
+
+.stat:hover{
+  transform:translateY(-5px);
+  border-color:var(--purple2);
+  box-shadow:0 0 18px #7c3aed35;
+}
+
+.stat strong{
+  display:block;
+  color:var(--purple2);
+  margin-bottom:7px;
+}
+
+/* SECCIONES */
+
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 20px 65px;
+}
+
 .section-title{
-  font-size:25px;margin:0 0 10px;
-  border-left:4px solid var(--purple);padding-left:13px;
+  font-size:25px;
+  margin:0 0 10px;
+  border-left:4px solid var(--purple);
+  padding-left:13px;
 }
-.section-desc{color:var(--muted);margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+
+.section-desc{
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
 .card{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:8px;padding:19px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:19px;
+  transition:.25s;
 }
-.card h3{margin:0 0 15px;color:var(--purple2)}
+
+.card:hover{
+  border-color:var(--purple2);
+  box-shadow:0 0 18px #7c3aed30;
+}
+
+.card h3{
+  margin:0 0 15px;
+  color:var(--purple2);
+}
+
 .player{
-  display:flex;justify-content:space-between;gap:10px;
-  padding:11px 0;border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
 }
-.player:last-child{border:0}
-.player span:last-child{color:var(--muted);font-size:12px}
-.featured{
-  display:grid;grid-template-columns:1fr auto 1fr;
-  align-items:center;gap:20px;text-align:center;
+
+.player:last-child{
+  border:0;
+}
+
+.player span:last-child{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* JUGADORES DESTACADOS */
+
+.featured-players{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.featured-player{
   background:#090909;
-  border:1px solid var(--purple);padding:30px;border-radius:10px;
+  border:1px solid var(--purple);
+  border-radius:10px;
+  padding:25px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
 }
-.featured strong{font-size:20px}
-.vs{font-weight:900;color:var(--gold);font-size:25px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--card)}
-th,td{padding:15px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--purple2);font-size:12px}
-td{font-size:14px}
+
+.featured-player:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 25px #7c3aed55;
+}
+
+.featured-player .player-name{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin:12px 0;
+  color:var(--purple2);
+}
+
+.featured-player.champion{
+  border-color:var(--gold);
+}
+
+.featured-player.champion .player-name{
+  color:var(--gold);
+  text-shadow:0 0 15px #ffd34e55;
+}
+
+.featured-player.runner-up{
+  border-color:var(--silver);
+}
+
+.featured-player.runner-up .player-name{
+  color:var(--silver);
+  text-shadow:0 0 15px #c9d1dc55;
+}
+
+.player-award{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  background:#ffffff12;
+}
+
+.champion .player-award{
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+
+.runner-up .player-award{
+  color:var(--silver);
+  border:1px solid var(--silver);
+}
+
+/* ENFRENTAMIENTO */
+
+.featured{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:20px;
+  text-align:center;
+  background:#090909;
+  border:1px solid var(--purple);
+  padding:30px;
+  border-radius:10px;
+}
+
+.featured strong{
+  font-size:20px;
+  color:var(--purple2);
+}
+
+.vs{
+  font-weight:900;
+  color:var(--gold);
+  font-size:25px;
+}
+
+/* TABLAS */
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--card);
+}
+
+th,td{
+  padding:15px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+}
+
+th{
+  color:var(--purple2);
+  font-size:12px;
+}
+
+td{
+  font-size:14px;
+}
+
+/* ELIMINATORIAS */
+
 .bracket{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:14px;align-items:center;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  align-items:center;
 }
-.round h3{color:var(--purple2);font-size:14px}
+
+.round h3{
+  color:var(--purple2);
+  font-size:14px;
+}
+
 .match{
-  padding:15px;margin:12px 0;background:var(--card);
-  border:1px solid var(--line);border-radius:6px;
+  padding:15px;
+  margin:12px 0;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:6px;
+  transition:.25s;
 }
-.match div{padding:7px 0}
-.news{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.news .card{min-height:130px}
+
+.match:hover{
+  border-color:var(--purple2);
+  transform:translateX(4px);
+}
+
+.match div{
+  padding:7px 0;
+}
+
+/* NOTICIAS Y FAQ */
+
+.news{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.news .card{
+  min-height:130px;
+}
+
 .faq details{
-  background:var(--card);border:1px solid var(--line);
-  padding:17px;margin:10px 0;border-radius:6px;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:17px;
+  margin:10px 0;
+  border-radius:6px;
 }
-.faq summary{cursor:pointer;font-weight:bold;color:var(--purple2)}
-.faq p{color:var(--muted)}
+
+.faq summary{
+  cursor:pointer;
+  font-weight:bold;
+  color:var(--purple2);
+}
+
+.faq p{
+  color:var(--muted);
+}
+
+/* FOOTER */
+
 footer{
   border-top:1px solid var(--line);
-  background:#000000;padding:35px 20px;
-  text-align:center;color:var(--muted);font-size:13px;
+  background:#000;
+  padding:35px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
 }
-footer strong{color:white}
+
+footer strong{
+  color:white;
+}
+
+/* RESPONSIVE */
+
 @media(max-width:800px){
-  .hero{grid-template-columns:1fr;padding-top:55px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .bracket{grid-template-columns:repeat(2,1fr)}
+  .hero{
+    grid-template-columns:1fr;
+    padding-top:55px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .bracket{
+    grid-template-columns:repeat(2,1fr);
+  }
 }
+
 @media(max-width:480px){
   nav{gap:12px}
   nav a{font-size:11px}
-  .grid,.news{grid-template-columns:1fr}
-  .featured{gap:8px;padding:18px}
-  .featured strong{font-size:15px}
+
+  .grid,.news{
+    grid-template-columns:1fr;
+  }
+
+  .featured{
+    gap:8px;
+    padding:18px;
+  }
+
+  .featured strong{
+    font-size:15px;
+  }
+
   .timer{gap:4px}
   .time strong{font-size:20px}
+
+  .featured-players{
+    grid-template-columns:1fr;
+  }
+
+  .santa-flyby{
+    top:145px;
+    font-size:24px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- FONDO ANIMADO -->
+<div class="background-effects">
+  <div class="circuit-glow one"></div>
+  <div class="circuit-glow two"></div>
+
+  <svg class="circuit" viewBox="0 0 1200 900" preserveAspectRatio="none">
+    <path d="M0 150 H180 V220 H330 V100 H500"/>
+    <path d="M1200 180 H1050 V280 H900 V150 H760"/>
+    <path d="M0 500 H160 V420 H300 V550 H450"/>
+    <path d="M1200 600 H1050 V500 H920 V650 H780"/>
+    <path d="M200 900 V760 H350 V690 H500"/>
+    <path d="M1000 900 V760 H850 V690 H700"/>
+    <polyline points="0,300 100,300 100,350 250,350"/>
+    <polyline points="1200,350 1100,350 1100,400 950,400"/>
+  </svg>
+</div>
+
+<!-- SANTA Y SUS RENOS -->
+<div class="santa-flyby" aria-hidden="true">
+  <span>🦌 🦌 🛷 🎅</span>
+</div>
 
 <header>
   <div class="lights">
@@ -184,8 +739,10 @@ footer strong{color:white}
     <i class="light"></i><i class="light"></i><i class="light"></i>
     <i class="light"></i><i class="light"></i><i class="light"></i>
   </div>
+
   <div class="nav">
     <a class="logo" href="#inicio">NOVA <span>CHAMPIONS 64</span></a>
+
     <nav>
       <a href="#inicio">Inicio</a>
       <a href="#grupos">Grupos</a>
@@ -203,26 +760,34 @@ footer strong{color:white}
 <section class="hero" id="inicio">
   <div>
     <span class="tag">PRÓXIMAMENTE</span>
+
     <h1>NOVA <span>CHAMPIONS 64</span></h1>
-    <p class="subtitle">Jueves 7 de enero de 2027 · Transmisión oficial en vivo</p>
+
+    <p class="subtitle">
+      Jueves 7 de enero de 2027 · Transmisión oficial en vivo
+    </p>
+
     <p class="muted">
       Torneo individual de Super Mario 64 a eliminación directa.
       Dieciséis jugadores, ocho grupos y un solo camino hasta la final.
     </p>
+
     <div class="buttons">
       <a class="btn" href="#grupos">Ver grupos</a>
-      <a class="btn secondary" href="https://discord.gg/novachampions64" target="_blank">Discord oficial</a>
+      <a class="btn secondary" href="https://discord.gg/novachampions64" target="_blank" rel="noopener">Discord oficial</a>
     </div>
   </div>
 
   <div class="countdown">
     <h2>CUENTA REGRESIVA</h2>
+
     <div class="timer">
       <div class="time"><strong id="days">00</strong><small>DÍAS</small></div>
       <div class="time"><strong id="hours">00</strong><small>HORAS</small></div>
       <div class="time"><strong id="minutes">00</strong><small>MINUTOS</small></div>
       <div class="time"><strong id="seconds">00</strong><small>SEGUNDOS</small></div>
     </div>
+
     <p class="muted">Jueves, 7 de enero de 2027</p>
   </div>
 </section>
@@ -234,9 +799,35 @@ footer strong{color:white}
   <div class="stat"><strong>8 grupos</strong>Fase inicial</div>
 </div>
 
+<!-- JUGADORES DESTACADOS EN INICIO -->
+
+<section id="destacados">
+  <h2 class="section-title">Jugadores destacados</h2>
+  <p class="section-desc">Los protagonistas del torneo anterior.</p>
+
+  <div class="featured-players">
+
+    <div class="featured-player champion">
+      <div class="player-award">🏆 CAMPEÓN ANTERIOR</div>
+      <div class="player-name">PONSA</div>
+      <p class="muted">Ganador del anterior torneo NOVA.</p>
+    </div>
+
+    <div class="featured-player runner-up">
+      <div class="player-award">🥈 SUBCAMPEÓN ANTERIOR</div>
+      <div class="player-name">JAVIERKPEX4</div>
+      <p class="muted">Segundo lugar del anterior torneo NOVA.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRIMER CRUCE -->
+
 <section>
   <h2 class="section-title">Primer cruce confirmado</h2>
   <p class="section-desc">Primer enfrentamiento del Grupo A.</p>
+
   <div class="featured">
     <strong>PONSA</strong>
     <span class="vs">VS</span>
@@ -244,24 +835,69 @@ footer strong{color:white}
   </div>
 </section>
 
+<!-- GRUPOS -->
+
 <section id="grupos">
   <h2 class="section-title">Grupos del torneo</h2>
   <p class="section-desc">16 competidores distribuidos en 8 grupos.</p>
+
   <div class="grid">
-    <div class="card"><h3>GRUPO A</h3><div class="player">ponsa</div><div class="player">edd_bloopers</div></div>
-    <div class="card"><h3>GRUPO B</h3><div class="player">clawnite</div><div class="player">dark_jisus</div></div>
-    <div class="card"><h3>GRUPO C</h3><div class="player">yuki</div><div class="player">w4st</div></div>
-    <div class="card"><h3>GRUPO D</h3><div class="player">andres64</div><div class="player">lusmy64</div></div>
-    <div class="card"><h3>GRUPO E</h3><div class="player">javierkpex4</div><div class="player">ivannnnn</div></div>
-    <div class="card"><h3>GRUPO F</h3><div class="player">paulo64</div><div class="player">teto64</div></div>
-    <div class="card"><h3>GRUPO G</h3><div class="player">ratark64</div><div class="player">martin</div></div>
-    <div class="card"><h3>GRUPO H</h3><div class="player">kati</div><div class="player">elias</div></div>
+    <div class="card">
+      <h3>GRUPO A</h3>
+      <div class="player">ponsa</div>
+      <div class="player">edd_bloopers</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO B</h3>
+      <div class="player">clawnite</div>
+      <div class="player">dark_jisus</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO C</h3>
+      <div class="player">yuki</div>
+      <div class="player">w4st</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO D</h3>
+      <div class="player">andres64</div>
+      <div class="player">lusmy64</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO E</h3>
+      <div class="player">javierkpex4</div>
+      <div class="player">ivannnnn</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO F</h3>
+      <div class="player">paulo64</div>
+      <div class="player">teto64</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO G</h3>
+      <div class="player">ratark64</div>
+      <div class="player">martin</div>
+    </div>
+
+    <div class="card">
+      <h3>GRUPO H</h3>
+      <div class="player">kati</div>
+      <div class="player">elias</div>
+    </div>
   </div>
 </section>
+
+<!-- CALENDARIO -->
 
 <section id="calendario">
   <h2 class="section-title">Calendario</h2>
   <p class="section-desc">Programación de las etapas del campeonato.</p>
+
   <div class="table-wrap">
     <table>
       <tr><th>ETAPA</th><th>FECHA</th><th>ESTADO</th></tr>
@@ -274,20 +910,38 @@ footer strong{color:white}
   </div>
 </section>
 
+<!-- CLASIFICACIÓN -->
+
 <section id="clasificacion">
   <h2 class="section-title">Clasificación</h2>
   <p class="section-desc">Resultados y posiciones de los participantes.</p>
+
   <div class="table-wrap">
     <table>
-      <tr><th>POS.</th><th>JUGADOR</th><th>VICTORIAS</th><th>DERROTAS</th><th>PUNTOS</th></tr>
-      <tr><td>—</td><td>Por determinar</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr>
+        <th>POS.</th>
+        <th>JUGADOR</th>
+        <th>VICTORIAS</th>
+        <th>DERROTAS</th>
+        <th>PUNTOS</th>
+      </tr>
+      <tr>
+        <td>—</td>
+        <td>Por determinar</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
     </table>
   </div>
 </section>
 
+<!-- ELIMINATORIAS -->
+
 <section id="eliminatorias">
   <h2 class="section-title">Eliminatorias</h2>
   <p class="section-desc">El camino hacia el campeonato.</p>
+
   <div class="bracket">
     <div class="round">
       <h3>OCTAVOS</h3>
@@ -296,6 +950,7 @@ footer strong{color:white}
       <div class="match">Cruce 3<br>Por definir</div>
       <div class="match">Cruce 4<br>Por definir</div>
     </div>
+
     <div class="round">
       <h3>CUARTOS</h3>
       <div class="match">Ganador 1</div>
@@ -303,11 +958,13 @@ footer strong{color:white}
       <div class="match">Ganador 3</div>
       <div class="match">Ganador 4</div>
     </div>
+
     <div class="round">
       <h3>SEMIFINALES</h3>
       <div class="match">Semifinal 1</div>
       <div class="match">Semifinal 2</div>
     </div>
+
     <div class="round">
       <h3>GRAN FINAL</h3>
       <div class="match">🏆<br>Campeón por definir</div>
@@ -315,40 +972,82 @@ footer strong{color:white}
   </div>
 </section>
 
+<!-- TRANSMISIÓN -->
+
 <section>
   <h2 class="section-title">Transmisión en vivo</h2>
+
   <div class="card">
     <h3>EN DIRECTO</h3>
+
     <p class="muted">
       NOVA CHAMPIONS 64 se transmite en vivo y de forma gratuita.
       El enlace oficial se anunciará antes del inicio.
     </p>
-    <a class="btn" href="https://discord.gg/novachampions64" target="_blank">Comunidad oficial</a>
+
+    <a class="btn" href="https://discord.gg/novachampions64" target="_blank" rel="noopener">
+      Comunidad oficial
+    </a>
   </div>
 </section>
+
+<!-- NOTICIAS -->
 
 <section id="noticias">
   <h2 class="section-title">Últimas noticias</h2>
   <p class="section-desc">Información y novedades de NOVA CHAMPIONS 64.</p>
+
   <div class="news">
-    <div class="card"><h3>🏆 NOVA CHAMPIONS 64</h3><p class="muted">Se prepara el próximo campeonato.</p></div>
-    <div class="card"><h3>🎮 16 participantes</h3><p class="muted">Ocho grupos competirán por avanzar.</p></div>
+    <div class="card">
+      <h3>🏆 NOVA CHAMPIONS 64</h3>
+      <p class="muted">Se prepara el próximo campeonato.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎮 16 participantes</h3>
+      <p class="muted">Ocho grupos competirán por avanzar.</p>
+    </div>
   </div>
 </section>
+
+<!-- PREGUNTAS FRECUENTES -->
 
 <section>
   <h2 class="section-title">Preguntas frecuentes</h2>
+
   <div class="faq">
-    <details><summary>¿Qué es NOVA CHAMPIONS 64?</summary><p>Es un torneo individual de Super Mario 64.</p></details>
-    <details><summary>¿Cuántos jugadores participan?</summary><p>El formato anunciado contempla 16 jugadores.</p></details>
-    <details><summary>¿La transmisión es gratuita?</summary><p>Sí, la transmisión está anunciada como gratuita.</p></details>
-    <details><summary>¿Dónde puedo consultar los resultados?</summary><p>En las secciones de clasificación y eliminatorias de esta página.</p></details>
-    <details><summary>¿Dónde puedo contactar a la organización?</summary><p>En el Discord oficial del torneo.</p></details>
+    <details>
+      <summary>¿Qué es NOVA CHAMPIONS 64?</summary>
+      <p>Es un torneo individual de Super Mario 64.</p>
+    </details>
+
+    <details>
+      <summary>¿Cuántos jugadores participan?</summary>
+      <p>El formato anunciado contempla 16 jugadores.</p>
+    </details>
+
+    <details>
+      <summary>¿La transmisión es gratuita?</summary>
+      <p>Sí, la transmisión está anunciada como gratuita.</p>
+    </details>
+
+    <details>
+      <summary>¿Dónde puedo consultar los resultados?</summary>
+      <p>En las secciones de clasificación y eliminatorias de esta página.</p>
+    </details>
+
+    <details>
+      <summary>¿Dónde puedo contactar a la organización?</summary>
+      <p>En el Discord oficial del torneo.</p>
+    </details>
   </div>
 </section>
 
+<!-- TÉRMINOS -->
+
 <section id="terminos">
   <h2 class="section-title">Términos de uso</h2>
+
   <div class="card">
     <p class="muted">
       NOVA CHAMPIONS 64 es un torneo independiente.
@@ -370,10 +1069,21 @@ footer strong{color:white}
 </footer>
 
 <script>
+function animateNumber(element,value){
+  if(element.textContent !== value){
+    element.classList.remove("changed");
+    void element.offsetWidth;
+    element.textContent = value;
+    element.classList.add("changed");
+  }
+}
+
 function updateCountdown(){
   const target = new Date("2027-01-07T00:00:00-07:00").getTime();
   const now = Date.now();
+
   let diff = target - now;
+
   if(diff < 0) diff = 0;
 
   const days = Math.floor(diff / 86400000);
@@ -381,11 +1091,27 @@ function updateCountdown(){
   const minutes = Math.floor(diff / 60000) % 60;
   const seconds = Math.floor(diff / 1000) % 60;
 
-  document.getElementById("days").textContent = String(days).padStart(2,"0");
-  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+  animateNumber(
+    document.getElementById("days"),
+    String(days).padStart(2,"0")
+  );
+
+  animateNumber(
+    document.getElementById("hours"),
+    String(hours).padStart(2,"0")
+  );
+
+  animateNumber(
+    document.getElementById("minutes"),
+    String(minutes).padStart(2,"0")
+  );
+
+  animateNumber(
+    document.getElementById("seconds"),
+    String(seconds).padStart(2,"0")
+  );
 }
+
 updateCountdown();
 setInterval(updateCountdown,1000);
 </script>
