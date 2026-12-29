@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA CHAMPIONS 64 | Torneo oficial</title>
+<meta name="description" content="NOVA CHAMPIONS 64: torneo individual de Super Mario 64.">
+<style>
+:root {
+  --bg:#080812;
+  --panel:#121222;
+  --panel2:#19192d;
+  --purple:#8b5cf6;
+  --pink:#d946ef;
+  --text:#f5f3ff;
+  --muted:#a5a1b8;
+  --border:#292744;
+}
+* { box-sizing:border-box; scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a { color:inherit; text-decoration:none; }
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,8,18,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.brand img { width:42px;height:42px;object-fit:contain; }
+.brand span { color:var(--purple); }
+nav { display:flex;gap:18px;flex-wrap:wrap; }
+nav a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.2s;
+}
+nav a:hover { color:white; }
+.hero {
+  min-height:620px;
+  padding:100px 20px 75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%,#48218a55,transparent 55%),
+    linear-gradient(180deg,#101020,#080812);
+}
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.16;
+  background-image:
+    linear-gradient(#8b5cf6 1px,transparent 1px),
+    linear-gradient(90deg,#8b5cf6 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+.hero-content { position:relative;max-width:850px; }
+.eyebrow {
+  display:inline-block;
+  padding:9px 16px;
+  border:1px solid #8b5cf666;
+  border-radius:30px;
+  color:#c4a9ff;
+  background:#8b5cf61c;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(42px,8vw,88px);
+  line-height:.95;
+  margin:25px 0 18px;
+  font-weight:1000;
+  letter-spacing:-4px;
+}
+.hero h1 span {
+  color:var(--purple);
+  text-shadow:0 0 35px #8b5cf688;
+}
+.hero p { color:var(--muted);font-size:17px;line-height:1.7; }
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
+}
+.btn {
+  padding:14px 23px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:14px;
+  transition:.2s;
+  display:inline-block;
+}
+.btn:hover { transform:translateY(-3px); }
+.primary { background:var(--purple);color:white;box-shadow:0 8px 30px #8b5cf644; }
+.secondary { border:1px solid var(--border);background:var(--panel); }
+.stats {
+  max-width:950px;
+  margin:35px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat {
+  padding:20px;
+  background:#111121cc;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.stat strong { display:block;font-size:27px;color:#c4a9ff; }
+.stat small { color:var(--muted); }
+section { padding:75px 20px; }
+.container { max-width:1100px;margin:auto; }
+.section-title { text-align:center;margin-bottom:38px; }
+.section-title small {
+  color:var(--purple);
+  font-weight:bold;
+  letter-spacing:3px;
+}
+.section-title h2 { font-size:34px;margin:10px 0; }
+.section-title p { color:var(--muted); }
+.countdown {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  max-width:650px;
+  margin:30px auto;
+}
+.timebox {
+  padding:22px 10px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.timebox strong { display:block;font-size:35px;color:#c4a9ff; }
+.timebox span { color:var(--muted);font-size:12px; }
+.alt { background:#0d0d1b; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  transition:.2s;
+}
+.card:hover { border-color:var(--purple);transform:translateY(-3px); }
+.card h3 { margin:0 0 15px;color:#c4a9ff; }
+.player {
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-top:1px solid var(--border);
+  font-size:14px;
+}
+.player span { color:var(--muted); }
+.table-wrap { overflow-x:auto; }
+table { width:100%;border-collapse:collapse;min-width:500px; }
+th,td {
+  padding:16px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+th { color:#c4a9ff;background:#17152a; }
+td { color:#dedbea; }
+tr:hover td { background:#ffffff08; }
+.empty {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  background:var(--panel);
+  border:1px dashed var(--border);
+  border-radius:12px;
+}
+.bracket {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.round h3 { color:#c4a9ff;font-size:14px;text-align:center; }
+.match {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+  margin-bottom:15px;
+  font-size:13px;
+}
+.match div { padding:7px 0; }
+.match div+div { border-top:1px solid var(--border); }
+.news-card { min-height:150px; }
+.news-card small { color:var(--purple);font-weight:bold; }
+.news-card p { color:var(--muted);line-height:1.6; }
+.faq {
+  max-width:750px;
+  margin:12px auto;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.faq button {
+  width:100%;
+  padding:19px;
+  background:none;
+  color:white;
+  border:0;
+  text-align:left;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.faq-content {
+  display:none;
+  padding:0 19px 19px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.faq.active .faq-content { display:block; }
+.discord {
+  text-align:center;
+  background:radial-gradient(ellipse at center,#48218a55,transparent 70%);
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+footer strong { color:white; }
+@media(max-width:850px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .bracket { grid-template-columns:repeat(2,1fr); }
+  nav { gap:10px; }
+}
+@media(max-width:550px) {
+  .nav { align-items:flex-start;flex-direction:column; }
+  nav { gap:12px; }
+  nav a { font-size:12px; }
+  .grid { grid-template-columns:1fr; }
+  .stats { grid-template-columns:1fr; }
+  .bracket { grid-template-columns:1fr; }
+  .countdown { gap:6px; }
+  .timebox strong { font-size:25px; }
+  .hero h1 { letter-spacing:-2px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio">
+      <img src="https://assets.sitenovaugc.com/website-uploads/a806cc5d-7a9a-47a4-b7cf-c2fa708a0f1d/att_vAJZ1kxvIvYW.webp" alt="NOVA">
+      NOVA <span>CHAMPIONS 64</span>
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#grupos">Grupos</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#clasificacion">Clasificación</a>
+      <a href="#eliminatorias">Eliminatorias</a>
+      <a href="#noticias">Noticias</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">TORNEO INDIVIDUAL · TEMPORADA 2027</div>
+    <h1>NOVA<br><span>CHAMPIONS 64</span></h1>
+    <p>16 jugadores. 8 grupos. Un solo campeón.<br>
+    La competencia de Super Mario 64 está por comenzar.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#grupos">VER GRUPOS</a>
+      <a class="btn secondary" href="https://discord.gg/novachampions64" target="_blank">UNIRSE AL DISCORD</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>16</strong><small>JUGADORES</small></div>
+      <div class="stat"><strong>8</strong><small>GRUPOS</small></div>
+      <div class="stat"><strong>1</strong><small>CAMPEÓN</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="cuenta">
+  <div class="container">
+    <div class="section-title">
+      <small>EL COMIENZO</small>
+      <h2>La cuenta regresiva</h2>
+      <p>El torneo comienza el 7 de enero de 2027.</p>
+    </div>
+    <div class="countdown">
+      <div class="timebox"><strong id="days">00</strong><span>DÍAS</span></div>
+      <div class="timebox"><strong id="hours">00</strong><span>HORAS</span></div>
+      <div class="timebox"><strong id="minutes">00</strong><span>MINUTOS</span></div>
+      <div class="timebox"><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+    </div>
+    <div class="empty" id="countdown-status">Preparando el inicio del torneo...</div>
+  </div>
+</section>
+
+<section class="alt" id="grupos">
+  <div class="container">
+    <div class="section-title">
+      <small>FASE DE GRUPOS</small>
+      <h2>Los 8 grupos</h2>
+      <p>16 competidores repartidos en ocho grupos.</p>
+    </div>
+    <div class="grid" id="groups-grid"></div>
+  </div>
+</section>
+
+<section id="calendario">
+  <div class="container">
+    <div class="section-title">
+      <small>PARTIDAS</small>
+      <h2>Calendario</h2>
+      <p>Consulta los próximos enfrentamientos.</p>
+    </div>
+    <div class="empty">Los horarios y enfrentamientos se publicarán próximamente.</div>
+  </div>
+</section>
+
+<section class="alt" id="clasificacion">
+  <div class="container">
+    <div class="section-title">
+      <small>RESULTADOS</small>
+      <h2>Clasificación general</h2>
+      <p>La tabla se actualizará conforme avance el torneo.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>POS.</th><th>JUGADOR</th><th>PG</th><th>PP</th><th>PUNTOS</th></tr></thead>
+        <tbody id="ranking">
+          <tr><td colspan="5" style="text-align:center">Todavía no hay resultados registrados.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="eliminatorias">
+  <div class="container">
+    <div class="section-title">
+      <small>CAMINO AL TÍTULO</small>
+      <h2>Eliminatorias</h2>
+      <p>Octavos, cuartos, semifinales y la gran final.</p>
+    </div>
+    <div class="bracket">
+      <div class="round"><h3>OCTAVOS</h3>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+      </div>
+      <div class="round"><h3>CUARTOS</h3>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+      </div>
+      <div class="round"><h3>SEMIFINALES</h3>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+        <div class="match"><div>Por definir</div><div>Por definir</div></div>
+      </div>
+      <div class="round"><h3>GRAN FINAL</h3>
+        <div class="match"><div>🏆 Por definir</div><div>Por definir</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="noticias">
+  <div class="container">
+    <div class="section-title">
+      <small>ACTUALIDAD</small>
+      <h2>Noticias</h2>
+      <p>Todo lo que sucede en NOVA CHAMPIONS 64.</p>
+    </div>
+    <div class="grid">
+      <article class="card news-card">
+        <small>TORNEO 2027</small>
+        <h3>¡Se acerca el torneo!</h3>
+        <p>NOVA CHAMPIONS 64 prepara su nueva temporada con 16 competidores.</p>
+      </article>
+      <article class="card news-card">
+        <small>COMPETENCIA</small>
+        <h3>Ocho grupos</h3>
+        <p>Los jugadores competirán por conseguir un lugar en las eliminatorias.</p>
+      </article>
+      <article class="card news-card">
+        <small>COMUNIDAD</small>
+        <h3>Discord oficial</h3>
+        <p>Sigue las novedades y anuncios del torneo en nuestra comunidad.</p>
+      </article>
+      <article class="card news-card">
+        <small>CAMPEÓN ANTERIOR</small>
+        <h3>PONSA</h3>
+        <p>El ganador de la edición anterior buscará defender su título.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-title">
+      <small>PREGUNTAS FRECUENTES</small>
+      <h2>¿Tienes dudas?</h2>
+    </div>
+    <div class="faq">
+      <button type="button">¿Qué es NOVA CHAMPIONS 64? ＋</button>
+      <div class="faq-content">Es un torneo individual de Super Mario 64 en el que los participantes compiten para convertirse en campeones.</div>
+    </div>
+    <div class="faq">
+      <button type="button">¿Cuántos jugadores participan? ＋</button>
+      <div class="faq-content">La edición cuenta con 16 jugadores divididos en 8 grupos.</div>
+    </div>
+    <div class="faq">
+      <button type="button">¿Cómo se llega a la final? ＋</button>
+      <div class="faq-content">Los clasificados avanzan a las rondas eliminatorias hasta llegar a la gran final.</div>
+    </div>
+    <div class="faq">
+      <button type="button">¿Dónde puedo seguir el torneo? ＋</button>
+      <div class="faq-content">En esta página y en el Discord oficial de NOVA CHAMPIONS 64.</div>
+    </div>
+  </div>
+</section>
+
+<section class="discord">
+  <div class="container">
+    <div class="section-title">
+      <small>COMUNIDAD OFICIAL</small>
+      <h2>Únete al Discord</h2>
+      <p>Entérate de las novedades y sigue el torneo.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://discord.gg/novachampions64" target="_blank">ENTRAR AL DISCORD</a>
+      </div>
+    </div>
+    <p style="color:var(--muted)">Patrocinador: <strong style="color:white">VANDRU</strong></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>NOVA CHAMPIONS 64</strong><br>
+  Torneo individual de Super Mario 64 · 2027<br>
+  <a href="https://discord.gg/novachampions64">Discord oficial</a><br><br>
+  © 2027 NOVA CHAMPIONS 64. Todos los derechos reservados.
+</footer>
+
+<script>
+const groups = [
+  ["Grupo 1","ponsa","edd_bloopers"],
+  ["Grupo 2","clawnite","dark_jisus"],
+  ["Grupo 3","yuki","w4st"],
+  ["Grupo 4","andres64","lusmy64"],
+  ["Grupo 5","javierkpex4","ivannnnn"],
+  ["Grupo 6","paulo64","teto64"],
+  ["Grupo 7","ratark64","martin"],
+  ["Grupo 8","kati","elias"]
+];
+
+document.getElementById("groups-grid").innerHTML = groups.map(g => `
+  <article class="card">
+    <h3>${g[0]}</h3>
+    <div class="player"><strong>${g[1]}</strong><span>Jugador 1</span></div>
+    <div class="player"><strong>${g[2]}</strong><span>Jugador 2</span></div>
+  </article>
+`).join("");
+
+function updateCountdown() {
+  const target = new Date("2027-01-07T00:00:00-07:00").getTime();
+  const now = Date.now();
+  const diff = target - now;
+  const status = document.getElementById("countdown-status");
+
+  if (diff <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id =>
+      document.getElementById(id).textContent = "00"
+    );
+    status.textContent = "¡NOVA CHAMPIONS 64 ha comenzado!";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
+  document.getElementById("hours").textContent =
+    Math.floor(diff / 3600000) % 24;
+  document.getElementById("minutes").textContent =
+    Math.floor(diff / 60000) % 60;
+  document.getElementById("seconds").textContent =
+    Math.floor(diff / 1000) % 60;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+document.querySelectorAll(".faq button").forEach(button => {
+  button.addEventListener("click", () => {
+    button.parentElement.classList.toggle("active");
+  });
+});
+</script>
+</body>
+</html>
